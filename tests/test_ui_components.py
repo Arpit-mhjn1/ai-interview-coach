@@ -19,6 +19,18 @@ class TestUiComponents(unittest.TestCase):
         self.assertIn("Groq Latency", html_out)
         self.assertIn('id="particle-canvas"', html_out)
 
+    def test_build_particle_hero_html_avoids_mobile_double_gap_and_clipping(self):
+        html_out = ui_components._build_particle_hero_html(
+            badge_text="META LLAMA 3.3 70B POWERED",
+            title="AI Interview Coach & Career Mentor",
+            subtitle="Tailored prep",
+            stats=[("50ms", "Groq Latency"), ("STAR", "AI Mentor")],
+        )
+        body_block = html_out.split("body {", 1)[1].split("}", 1)[0]
+        self.assertNotIn("overflow: hidden", body_block)
+        mobile_block = html_out.split("@media (max-width: 768px)", 1)[1]
+        self.assertNotIn("margin-bottom: 16px", mobile_block)
+
     def test_render_js_hero_header_calls_components_html_with_height_240(self):
         with patch("utils.ui_components.components.html") as mock_html:
             ui_components.render_js_hero_header()
@@ -27,12 +39,12 @@ class TestUiComponents(unittest.TestCase):
         self.assertEqual(kwargs.get("height"), 240)
         self.assertIn("AI Interview Coach &amp; Career Mentor", rendered_html)
 
-    def test_render_landing_hero_header_calls_components_html(self):
-        with patch("utils.ui_components.components.html") as mock_html:
+    def test_render_landing_hero_header_uses_content_height_iframe(self):
+        with patch("utils.ui_components.st.iframe") as mock_iframe:
             ui_components.render_landing_hero_header()
-        mock_html.assert_called_once()
-        rendered_html, kwargs = mock_html.call_args.args[0], mock_html.call_args.kwargs
-        self.assertGreaterEqual(kwargs.get("height", 0), 240)
+        mock_iframe.assert_called_once()
+        rendered_html, kwargs = mock_iframe.call_args.args[0], mock_iframe.call_args.kwargs
+        self.assertEqual(kwargs.get("height"), "content")
         self.assertIn("META LLAMA 3.3 70B POWERED", rendered_html)
 
     def test_render_landing_features_outputs_four_capability_cards(self):

@@ -33,7 +33,7 @@ def _build_particle_hero_html(
         body {{
           background: transparent;
           font-family: 'Outfit', -apple-system, sans-serif;
-          overflow: hidden;
+          overflow-x: hidden;
         }}
         .hero-container {{
           position: relative;
@@ -146,7 +146,7 @@ def _build_particle_hero_html(
         }}
         @media (max-width: 768px) {{
           .hero-container {{ flex-direction: column; align-items: flex-start; padding: 20px; }}
-          .hero-content {{ max-width: 100%; margin-bottom: 16px; }}
+          .hero-content {{ max-width: 100%; }}
           .hero-stats {{ width: 100%; justify-content: space-between; }}
           h1 {{ font-size: 24px; }}
         }}
@@ -273,7 +273,7 @@ def render_landing_hero_header() -> None:
             ("5-Step", "Guided Flow"),
         ],
     )
-    components.html(hero_html, height=250)
+    st.iframe(hero_html, height="content")
 
 
 def render_landing_features() -> None:

@@ -60,6 +60,7 @@ class TestNavigationAndLanding(unittest.TestCase):
         at = AppTest.from_file(APP_PATH).switch_page("views/workspace.py").run(timeout=10)
         at.session_state["resume_text"] = "Built distributed Python APIs"
         at.session_state["coach_chat_history"] = [{"role": "user", "content": "Help me prep"}]
+        at.selectbox[0].set_value("Data Scientist").run(timeout=10)
         at.sidebar.button(key="back_to_home_btn").click().run(timeout=10)
         at.button(key="enter_workspace_hero").click().run(timeout=10)
         self.assertEqual(at.session_state["resume_text"], "Built distributed Python APIs")
@@ -67,6 +68,18 @@ class TestNavigationAndLanding(unittest.TestCase):
             at.session_state["coach_chat_history"],
             [{"role": "user", "content": "Help me prep"}],
         )
+        self.assertEqual(at.session_state["target_role"], "Data Scientist")
+        self.assertEqual(at.selectbox[0].value, "Data Scientist")
+
+    def test_custom_role_persists_across_round_trip(self):
+        at = AppTest.from_file(APP_PATH).switch_page("views/workspace.py").run(timeout=10)
+        at.selectbox[0].set_value("Custom...").run(timeout=10)
+        at.text_input[0].set_value("ML Platform Engineer").run(timeout=10)
+        at.sidebar.button(key="back_to_home_btn").click().run(timeout=10)
+        at.button(key="enter_workspace_hero").click().run(timeout=10)
+        self.assertEqual(at.session_state["target_role"], "ML Platform Engineer")
+        self.assertEqual(at.selectbox[0].value, "Custom...")
+        self.assertEqual(at.text_input[0].value, "ML Platform Engineer")
 
     def test_set_page_config_only_called_in_entrypoint(self):
         root = pathlib.Path(__file__).resolve().parents[1]

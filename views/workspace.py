@@ -60,10 +60,21 @@ with tab1:
 
     with col2:
         st.subheader("Target Job Role")
-        selected_role = st.selectbox("Select a Job Role", DEFAULT_ROLES)
+        saved_role = st.session_state.target_role
+        if saved_role in DEFAULT_ROLES and saved_role != "Custom...":
+            role_index = DEFAULT_ROLES.index(saved_role)
+            custom_default = ""
+        elif saved_role:
+            role_index = DEFAULT_ROLES.index("Custom...")
+            custom_default = saved_role
+        else:
+            role_index = 0
+            custom_default = ""
+
+        selected_role = st.selectbox("Select a Job Role", DEFAULT_ROLES, index=role_index)
         custom_role = ""
         if selected_role == "Custom...":
-            custom_role = st.text_input("Enter Custom Job Role")
+            custom_role = st.text_input("Enter Custom Job Role", value=custom_default)
 
         final_role = custom_role if selected_role == "Custom..." else selected_role
         st.session_state.target_role = final_role
