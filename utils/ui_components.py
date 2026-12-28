@@ -57,6 +57,11 @@ def _build_particle_hero_html(
           align-items: stretch;
           justify-content: space-between;
           gap: 28px;
+          background:
+            radial-gradient(circle at 90% 14%, rgba(249, 115, 22, 0.15), transparent 42%),
+            linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 27, 75, 0.86) 55%, rgba(15, 23, 42, 0.92) 100%);
+          border: 1px solid rgba(250, 250, 249, 0.16);
+          box-shadow: 0 12px 34px -10px rgba(99, 102, 241, 0.32), inset 0 1px 1px rgba(250, 250, 249, 0.16);
         }
         .hero-topbar {
           position: relative;
@@ -73,9 +78,9 @@ def _build_particle_hero_html(
           gap: 8px;
         }
         .stack-pill {
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid rgba(148, 163, 184, 0.22);
-          color: #cbd5e1;
+          background: rgba(250, 250, 249, 0.06);
+          border: 1px solid rgba(250, 250, 249, 0.18);
+          color: #fafaf9;
           padding: 5px 12px;
           border-radius: 9999px;
           font-size: 11.5px;
@@ -94,6 +99,9 @@ def _build_particle_hero_html(
           font-size: clamp(30px, 3.8vw, 48px);
           line-height: 1.12;
           margin-bottom: 14px;
+          background: linear-gradient(120deg, #fafaf9 0%, #e0e7ff 62%, #fdba74 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
         }
         p {
           font-size: 16px;
@@ -108,18 +116,19 @@ def _build_particle_hero_html(
           gap: 10px;
         }
         .highlight-chip {
-          background: rgba(99, 102, 241, 0.14);
-          border: 1px solid rgba(139, 92, 246, 0.35);
-          color: #e0e7ff;
+          background: rgba(250, 250, 249, 0.05);
+          border: 1px solid rgba(251, 146, 60, 0.42);
+          color: #fafaf9;
           padding: 7px 14px;
           border-radius: 10px;
           font-size: 13px;
           font-weight: 600;
         }
         .hero-preview {
-          background: rgba(15, 23, 42, 0.68);
+          background: rgba(15, 23, 42, 0.7);
           backdrop-filter: blur(12px);
-          border: 1px solid rgba(139, 92, 246, 0.35);
+          border: 1px solid rgba(250, 250, 249, 0.14);
+          border-top-color: rgba(251, 146, 60, 0.45);
           border-radius: 16px;
           padding: 20px 22px;
           box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.75);
@@ -134,12 +143,17 @@ def _build_particle_hero_html(
           font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.8px;
-          color: #a5b4fc;
+          color: #fafaf9;
           text-transform: uppercase;
         }
         .preview-sub {
-          font-size: 12px;
-          color: #94a3b8;
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #fdba74;
+          background: rgba(249, 115, 22, 0.14);
+          border: 1px solid rgba(251, 146, 60, 0.36);
+          border-radius: 9999px;
+          padding: 2px 10px;
         }
         .rubric-list {
           display: flex;
@@ -151,25 +165,28 @@ def _build_particle_hero_html(
           display: flex;
           justify-content: space-between;
           font-size: 12.5px;
-          color: #e2e8f0;
+          color: #fafaf9;
           font-weight: 600;
           margin-bottom: 4px;
         }
         .rubric-track {
           height: 6px;
-          background: rgba(255, 255, 255, 0.08);
+          background: rgba(250, 250, 249, 0.1);
           border-radius: 9999px;
           overflow: hidden;
         }
         .rubric-fill {
           height: 100%;
-          background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8);
+          background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 58%, #fb923c 100%);
           border-radius: 9999px;
         }
         .hero-stats {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 10px;
+        }
+        .stat-card:hover {
+          border-color: rgba(251, 146, 60, 0.65);
         }
         @media (max-width: 900px) {
           .hero-container { min-height: auto; padding: 24px 20px; gap: 20px; }
@@ -377,13 +394,17 @@ def _build_particle_hero_html(
         const numParticles = {num_particles};
 
         for (let i = 0; i < numParticles; i++) {{
+          const palette = i % 5 === 0
+            ? 'rgba(251, 146, 60,'
+            : (i % 4 === 0 ? 'rgba(250, 250, 249,' : 'rgba(165, 180, 252,');
           particles.push({{
             x: Math.random() * width,
             y: Math.random() * height,
             vx: (Math.random() - 0.5) * 0.8,
             vy: (Math.random() - 0.5) * 0.8,
             radius: Math.random() * 2 + 1,
-            alpha: Math.random() * 0.5 + 0.2
+            alpha: Math.random() * 0.5 + 0.2,
+            colorPrefix: palette
           }});
         }}
 
@@ -400,7 +421,7 @@ def _build_particle_hero_html(
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(165, 180, 252, ${{p.alpha}})`;
+            ctx.fillStyle = `${{p.colorPrefix}} ${{p.alpha}})`;
             ctx.fill();
 
             for (let j = i + 1; j < numParticles; j++) {{
@@ -509,14 +530,14 @@ def render_landing_features() -> None:
     markup = (
         "<style>"
         ".landing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:8px 0 24px 0;}"
-        ".landing-card{background:rgba(15,23,42,0.72);border:1px solid rgba(139,92,246,0.3);border-radius:16px;"
-        "padding:22px 24px;box-shadow:0 10px 25px -8px rgba(15,23,42,0.6),inset 0 1px 0 rgba(255,255,255,0.06);"
+        ".landing-card{background:rgba(15,23,42,0.72);border:1px solid rgba(250,250,249,0.14);border-radius:16px;"
+        "padding:22px 24px;box-shadow:0 10px 25px -8px rgba(15,23,42,0.6),inset 0 1px 0 rgba(250,250,249,0.1);"
         "transition:transform 0.2s ease,border-color 0.2s ease;}"
-        ".landing-card:hover{transform:translateY(-2px);border-color:rgba(167,139,250,0.65);}"
-        ".landing-card-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.7px;color:#a5b4fc;"
-        "background:rgba(99,102,241,0.16);border:1px solid rgba(129,140,248,0.35);border-radius:9999px;"
+        ".landing-card:hover{transform:translateY(-2px);border-color:rgba(251,146,60,0.55);}"
+        ".landing-card-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.7px;color:#fdba74;"
+        "background:rgba(249,115,22,0.12);border:1px solid rgba(251,146,60,0.38);border-radius:9999px;"
         "padding:3px 10px;margin-bottom:12px;}"
-        ".landing-card h3{font-size:18px;font-weight:700;color:#f8fafc;margin:0 0 8px 0;}"
+        ".landing-card h3{font-size:18px;font-weight:700;color:#fafaf9;margin:0 0 8px 0;}"
         ".landing-card p{font-size:14.5px;line-height:1.55;color:#cbd5e1;margin:0;}"
         "@media (max-width:768px){.landing-grid{grid-template-columns:1fr;gap:14px;}}"
         "</style>"
@@ -547,11 +568,11 @@ def render_landing_workflow() -> None:
     markup = (
         "<style>"
         ".wf-strip{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:8px 0 28px 0;}"
-        ".wf-step{flex:1 1 150px;background:rgba(30,27,75,0.55);border:1px solid rgba(139,92,246,0.28);"
+        ".wf-step{flex:1 1 150px;background:rgba(30,27,75,0.55);border:1px solid rgba(250,250,249,0.14);"
         "border-radius:14px;padding:14px 16px;}"
-        ".wf-title{font-size:15px;font-weight:700;color:#e0e7ff;margin-bottom:4px;}"
+        ".wf-title{font-size:15px;font-weight:700;color:#fafaf9;margin-bottom:4px;}"
         ".wf-detail{font-size:13px;color:#94a3b8;line-height:1.4;}"
-        ".wf-arrow{display:flex;align-items:center;justify-content:center;color:#8b5cf6;font-size:20px;font-weight:700;padding:0 2px;}"
+        ".wf-arrow{display:flex;align-items:center;justify-content:center;color:#fb923c;font-size:20px;font-weight:700;padding:0 2px;}"
         "@media (max-width:768px){.wf-strip{flex-direction:column;}.wf-arrow{display:none;}}"
         "</style>"
         f'<div class="wf-strip">{"".join(pills)}</div>'

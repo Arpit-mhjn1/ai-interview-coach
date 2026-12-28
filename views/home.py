@@ -60,20 +60,20 @@ st.markdown(
     }
     div.stButton > button[kind="primary"],
     div.stButton > button[data-testid="stBaseButton-primary"] {
-        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
-        border: 1px solid rgba(196, 181, 253, 0.45) !important;
-        color: #ffffff !important;
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 68%, #f97316 100%) !important;
+        border: 1px solid rgba(250, 250, 249, 0.28) !important;
+        color: #fafaf9 !important;
         font-weight: 700 !important;
         font-size: 16px !important;
         min-height: 50px !important;
         border-radius: 12px !important;
-        box-shadow: 0 10px 25px -8px rgba(139, 92, 246, 0.65) !important;
+        box-shadow: 0 10px 25px -8px rgba(249, 115, 22, 0.45), 0 8px 20px -8px rgba(139, 92, 246, 0.55) !important;
         transition: transform 0.18s ease, box-shadow 0.18s ease !important;
     }
     div.stButton > button[kind="primary"]:hover,
     div.stButton > button[data-testid="stBaseButton-primary"]:hover {
         transform: translateY(-1px);
-        box-shadow: 0 14px 30px -8px rgba(139, 92, 246, 0.85) !important;
+        box-shadow: 0 14px 30px -8px rgba(249, 115, 22, 0.65), 0 10px 24px -8px rgba(139, 92, 246, 0.75) !important;
     }
 </style>
 """,
@@ -113,14 +113,15 @@ render_landing_workflow()
 st.markdown(
     """
 <div style="
-    background: linear-gradient(135deg, rgba(30, 27, 75, 0.72), rgba(15, 23, 42, 0.85));
-    border: 1px solid rgba(139, 92, 246, 0.35);
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.72), rgba(15, 23, 42, 0.88));
+    border: 1px solid rgba(250, 250, 249, 0.16);
+    border-top-color: rgba(251, 146, 60, 0.45);
     border-radius: 16px;
     padding: 20px 24px;
     text-align: center;
     margin-bottom: 14px;
 ">
-    <div style="font-size: 20px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">
+    <div style="font-size: 20px; font-weight: 700; color: #fafaf9; margin-bottom: 4px;">
         Ready to practice?
     </div>
     <div style="font-size: 14px; color: #cbd5e1;">
