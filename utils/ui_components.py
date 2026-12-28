@@ -9,6 +9,7 @@ def _build_particle_hero_html(
     title: str,
     subtitle: str,
     stats: list[tuple[str, str]],
+    expanded: bool = False,
 ) -> str:
     """Build HTML for the animated particle cyber-header with escaped text and stat cards."""
     safe_badge = html.escape(badge_text)
@@ -21,6 +22,217 @@ def _build_particle_hero_html(
           </div>"""
         for num, label in stats
     )
+
+    if expanded:
+        stack_pills = "".join(
+            f'<span class="stack-pill">{html.escape(tag)}</span>'
+            for tag in ("Groq Inference", "LangChain Core", "Voice + Text")
+        )
+        highlights = "".join(
+            f'<span class="highlight-chip">{html.escape(item)}</span>'
+            for item in (
+                "Anti-repetition engine",
+                "PDF & DOCX resume-aware",
+                "2-min STAR pace timer",
+            )
+        )
+        rubric_rows = "".join(
+            f'<div class="rubric-row">'
+            f'<div class="rubric-meta"><span>{html.escape(metric)}</span><span>{score}</span></div>'
+            f'<div class="rubric-track"><div class="rubric-fill" style="width: {pct}%;"></div></div>'
+            f"</div>"
+            for metric, score, pct in (
+                ("Overall", "9.1 / 10", 91),
+                ("Relevance", "9.4 / 10", 94),
+                ("Structure", "8.9 / 10", 89),
+                ("Depth", "9.0 / 10", 90),
+                ("Communication", "9.2 / 10", 92),
+            )
+        )
+        extra_css = """
+        .hero-container {
+          min-height: 480px;
+          padding: 36px 42px;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: space-between;
+          gap: 28px;
+        }
+        .hero-topbar {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .stack-pills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .stack-pill {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(148, 163, 184, 0.22);
+          color: #cbd5e1;
+          padding: 5px 12px;
+          border-radius: 9999px;
+          font-size: 11.5px;
+          font-weight: 600;
+          letter-spacing: 0.3px;
+        }
+        .hero-main {
+          position: relative;
+          z-index: 2;
+          display: grid;
+          grid-template-columns: 1.35fr 0.95fr;
+          gap: 32px;
+          align-items: center;
+        }
+        h1 {
+          font-size: clamp(30px, 3.8vw, 48px);
+          line-height: 1.12;
+          margin-bottom: 14px;
+        }
+        p {
+          font-size: 16px;
+          line-height: 1.6;
+          color: #cbd5e1;
+          max-width: 600px;
+          margin-bottom: 22px;
+        }
+        .hero-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .highlight-chip {
+          background: rgba(99, 102, 241, 0.14);
+          border: 1px solid rgba(139, 92, 246, 0.35);
+          color: #e0e7ff;
+          padding: 7px 14px;
+          border-radius: 10px;
+          font-size: 13px;
+          font-weight: 600;
+        }
+        .hero-preview {
+          background: rgba(15, 23, 42, 0.68);
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(139, 92, 246, 0.35);
+          border-radius: 16px;
+          padding: 20px 22px;
+          box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.75);
+        }
+        .preview-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 14px;
+        }
+        .preview-title {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.8px;
+          color: #a5b4fc;
+          text-transform: uppercase;
+        }
+        .preview-sub {
+          font-size: 12px;
+          color: #94a3b8;
+        }
+        .rubric-list {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 16px;
+        }
+        .rubric-meta {
+          display: flex;
+          justify-content: space-between;
+          font-size: 12.5px;
+          color: #e2e8f0;
+          font-weight: 600;
+          margin-bottom: 4px;
+        }
+        .rubric-track {
+          height: 6px;
+          background: rgba(255, 255, 255, 0.08);
+          border-radius: 9999px;
+          overflow: hidden;
+        }
+        .rubric-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8);
+          border-radius: 9999px;
+        }
+        .hero-stats {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+        @media (max-width: 900px) {
+          .hero-container { min-height: auto; padding: 24px 20px; gap: 20px; }
+          .hero-main { grid-template-columns: 1fr; gap: 22px; }
+          h1 { font-size: 28px; }
+          p { font-size: 14.5px; margin-bottom: 16px; }
+        }
+        @media (max-width: 520px) {
+          .hero-stats { grid-template-columns: 1fr; }
+        }
+        """
+        body_markup = f"""      <div class="hero-container">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-topbar">
+          <div class="badge" style="margin-bottom: 0;">
+            <span class="pulse-dot"></span>
+            {safe_badge}
+          </div>
+          <div class="stack-pills">{stack_pills}</div>
+        </div>
+        <div class="hero-main">
+          <div class="hero-content">
+            <h1>{safe_title}</h1>
+            <p>{safe_subtitle}</p>
+            <div class="hero-chips">{highlights}</div>
+          </div>
+          <div class="hero-preview">
+            <div class="preview-head">
+              <span class="preview-title">Live Session Preview</span>
+              <span class="preview-sub">5-Metric Rubric</span>
+            </div>
+            <div class="rubric-list">{rubric_rows}</div>
+            <div class="hero-stats">
+{stat_cards_html}
+            </div>
+          </div>
+        </div>
+      </div>"""
+        num_particles = 55
+    else:
+        extra_css = """
+        @media (max-width: 768px) {
+          .hero-container { flex-direction: column; align-items: flex-start; padding: 20px; }
+          .hero-content { max-width: 100%; }
+          .hero-stats { width: 100%; justify-content: space-between; }
+          h1 { font-size: 24px; }
+        }
+        """
+        body_markup = f"""      <div class="hero-container">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content">
+          <div class="badge">
+            <span class="pulse-dot"></span>
+            {safe_badge}
+          </div>
+          <h1>{safe_title}</h1>
+          <p>{safe_subtitle}</p>
+        </div>
+        <div class="hero-stats">
+{stat_cards_html}
+        </div>
+      </div>"""
+        num_particles = 30
 
     return f"""
     <!DOCTYPE html>
@@ -120,7 +332,7 @@ def _build_particle_hero_html(
           background: rgba(255, 255, 255, 0.04);
           backdrop-filter: blur(10px);
           border: 1px solid rgba(255, 255, 255, 0.08);
-          padding: 10px 16px;
+          padding: 10px 14px;
           border-radius: 12px;
           text-align: center;
           transition: transform 0.3s ease, border-color 0.3s ease;
@@ -144,29 +356,11 @@ def _build_particle_hero_html(
           letter-spacing: 0.6px;
           font-weight: 600;
         }}
-        @media (max-width: 768px) {{
-          .hero-container {{ flex-direction: column; align-items: flex-start; padding: 20px; }}
-          .hero-content {{ max-width: 100%; }}
-          .hero-stats {{ width: 100%; justify-content: space-between; }}
-          h1 {{ font-size: 24px; }}
-        }}
+{extra_css}
       </style>
     </head>
     <body>
-      <div class="hero-container">
-        <canvas id="particle-canvas"></canvas>
-        <div class="hero-content">
-          <div class="badge">
-            <span class="pulse-dot"></span>
-            {safe_badge}
-          </div>
-          <h1>{safe_title}</h1>
-          <p>{safe_subtitle}</p>
-        </div>
-        <div class="hero-stats">
-{stat_cards_html}
-        </div>
-      </div>
+{body_markup}
 
       <script>
         const canvas = document.getElementById('particle-canvas');
@@ -180,7 +374,7 @@ def _build_particle_hero_html(
         }});
 
         const particles = [];
-        const numParticles = 30;
+        const numParticles = {num_particles};
 
         for (let i = 0; i < numParticles; i++) {{
           particles.push({{
@@ -259,7 +453,7 @@ def render_js_hero_header() -> None:
 
 
 def render_landing_hero_header() -> None:
-    """Render the animated hero banner for the homepage landing view."""
+    """Render the full-window animated hero showcase for the homepage landing view."""
     hero_html = _build_particle_hero_html(
         badge_text="META LLAMA 3.3 70B POWERED",
         title="AI Interview Coach & Career Mentor",
@@ -272,11 +466,12 @@ def render_landing_hero_header() -> None:
             ("STAR", "AI Mentor"),
             ("5-Step", "Guided Flow"),
         ],
+        expanded=True,
     )
     if hasattr(st, "iframe"):
         st.iframe(hero_html, height="content")
     else:
-        components.html(hero_html, height=340, scrolling=True)
+        components.html(hero_html, height=540, scrolling=True)
 
 
 def render_landing_features() -> None:

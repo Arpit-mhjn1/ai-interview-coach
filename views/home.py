@@ -36,13 +36,15 @@ st.markdown(
         display: none !important;
     }
     .block-container {
-        max-width: 1120px !important;
-        padding-top: 2rem !important;
+        max-width: 1360px !important;
+        padding-top: 1.5rem !important;
+        padding-left: clamp(1.25rem, 3.5vw, 3rem) !important;
+        padding-right: clamp(1.25rem, 3.5vw, 3rem) !important;
         padding-bottom: 3rem !important;
     }
     .st-key-hero_fold,
     .st-key-hero_fold > [data-testid="stVerticalBlock"] {
-        min-height: calc(100dvh - 5rem);
+        min-height: calc(100dvh - 4rem);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -91,6 +93,13 @@ with st.container(key="hero_fold"):
             use_container_width=True,
         ):
             st.switch_page("views/workspace.py")
+
+    st.markdown(
+        "<div style='text-align: center; color: #94a3b8; font-size: 13px; margin-top: 10px; letter-spacing: 0.3px;'>"
+        "Scroll down to explore capabilities ↓"
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
 # --- Key Capabilities (Below the Fold) ---
 st.markdown("### Key Capabilities")
