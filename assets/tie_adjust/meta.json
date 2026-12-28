@@ -1,0 +1,12 @@
+{
+  "frame_count": 20,
+  "cols": 5,
+  "rows": 4,
+  "frame_width": 560,
+  "frame_height": 315,
+  "sprite_width": 2800,
+  "sprite_height": 1260,
+  "duration_sec": 4.04,
+  "start_sec": 0.56,
+  "end_sec": 3.75
+}
