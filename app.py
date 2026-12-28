@@ -114,13 +114,11 @@ init_session_state()
 home_page = st.Page(
     "views/home.py",
     title="AI Interview Coach",
-    icon="🎯",
     default=True,
 )
 workspace_page = st.Page(
     "views/workspace.py",
     title="Workspace | AI Interview Coach",
-    icon="👔",
     url_path="workspace",
 )
 

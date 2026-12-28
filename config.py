@@ -6,7 +6,7 @@ load_dotenv()
 
 # App Settings
 APP_TITLE = "AI Interview Coach"
-PAGE_ICON = "👔"
+PAGE_ICON = None
 
 # Supported roles
 DEFAULT_ROLES = [

@@ -68,7 +68,7 @@ render_landing_hero_header()
 _, hero_cta_col, _ = st.columns([1.5, 2, 1.5])
 with hero_cta_col:
     if st.button(
-        "🚀 Enter Workspace",
+        "Enter Workspace",
         type="primary",
         key="enter_workspace_hero",
         use_container_width=True,
@@ -78,11 +78,11 @@ with hero_cta_col:
 st.markdown("")
 
 # --- Key Capabilities ---
-st.markdown("### ✨ Key Capabilities")
+st.markdown("### Key Capabilities")
 render_landing_features()
 
 # --- How It Works ---
-st.markdown("### 🧭 How It Works")
+st.markdown("### How It Works")
 render_landing_workflow()
 
 # --- Bottom Call to Action ---

@@ -283,33 +283,33 @@ def render_landing_features() -> None:
     """Render the 2x2 glassmorphic capability cards on the homepage."""
     capabilities = [
         (
-            "📄",
+            "01 / RESUME",
             "Resume-Tailored Questions",
             "Upload PDF or DOCX resumes and pair them with a target role, focus style, and difficulty rigor. Randomized session themes keep every mock run fresh.",
         ),
         (
-            "💡",
+            "02 / STAR",
             "Personalized STAR Coach",
             "Generate on-demand Situation, Task, Action, and Result talking points mapped directly to the strongest matching project on your resume.",
         ),
         (
-            "🤖",
+            "03 / MENTOR",
             "Mentor Chat ('Coach Alex')",
             "Chat interactively with Coach Alex for tailored advice on behavioral framing, employment gaps, technical deep-dives, and salary negotiation.",
         ),
         (
-            "🎙️",
+            "04 / ANALYTICS",
             "Voice & 5-Metric Report",
             "Answer by typing or microphone transcription, get scored 1–10 across Relevance, Structure, Depth, Communication, and Overall, then inspect your chart.",
         ),
     ]
     cards_html = "".join(
         f'<div class="landing-card">'
-        f'<div class="landing-card-icon">{icon}</div>'
+        f'<div class="landing-card-badge">{html.escape(badge)}</div>'
         f"<h3>{html.escape(heading)}</h3>"
         f"<p>{html.escape(body)}</p>"
         f"</div>"
-        for icon, heading, body in capabilities
+        for badge, heading, body in capabilities
     )
     markup = (
         "<style>"
@@ -318,7 +318,9 @@ def render_landing_features() -> None:
         "padding:22px 24px;box-shadow:0 10px 25px -8px rgba(15,23,42,0.6),inset 0 1px 0 rgba(255,255,255,0.06);"
         "transition:transform 0.2s ease,border-color 0.2s ease;}"
         ".landing-card:hover{transform:translateY(-2px);border-color:rgba(167,139,250,0.65);}"
-        ".landing-card-icon{font-size:26px;margin-bottom:10px;}"
+        ".landing-card-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.7px;color:#a5b4fc;"
+        "background:rgba(99,102,241,0.16);border:1px solid rgba(129,140,248,0.35);border-radius:9999px;"
+        "padding:3px 10px;margin-bottom:12px;}"
         ".landing-card h3{font-size:18px;font-weight:700;color:#f8fafc;margin:0 0 8px 0;}"
         ".landing-card p{font-size:14.5px;line-height:1.55;color:#cbd5e1;margin:0;}"
         "@media (max-width:768px){.landing-grid{grid-template-columns:1fr;gap:14px;}}"
@@ -438,7 +440,7 @@ def render_js_interview_timer():
       <div class="timer-box">
         <div class="timer-left">
           <div class="timer-display" id="display">02:00</div>
-          <div class="timer-label">⏱️ STAR Target Pace<br>Recommended Response Time</div>
+          <div class="timer-label">STAR Target Pace<br>Recommended Response Time</div>
         </div>
         <div class="timer-controls">
           <button class="btn btn-primary" id="startBtn" onclick="toggleTimer()">Start Pace Timer</button>

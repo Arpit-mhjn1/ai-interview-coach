@@ -1,10 +1,12 @@
 import pathlib
+import re
 import sys
 import types
 import unittest
 from streamlit.testing.v1 import AppTest
 
 APP_PATH = str(pathlib.Path(__file__).resolve().parents[1] / "app.py")
+EMOJI_PATTERN = re.compile(r"[\U0001F300-\U0001FAFF\u23F0-\u23FF\u2600-\u27BF\u2B50\uFE0F]")
 
 
 class TestNavigationAndLanding(unittest.TestCase):
@@ -14,7 +16,7 @@ class TestNavigationAndLanding(unittest.TestCase):
         self.assertEqual(len(at.sidebar), 0)
         self.assertEqual(len(at.tabs), 0)
         labels = [b.label for b in at.button]
-        self.assertIn("🚀 Enter Workspace", labels)
+        self.assertIn("Enter Workspace", labels)
         self.assertIn("Start Mock Interview →", labels)
 
     def test_homepage_hero_cta_navigates_to_workspace(self):
@@ -24,7 +26,7 @@ class TestNavigationAndLanding(unittest.TestCase):
         self.assertGreaterEqual(len(at.tabs), 5)
         self.assertEqual(
             [t.label for t in at.tabs],
-            ["1. Setup", "2. Interview", "3. 🤖 Coach", "4. Feedback", "5. Report"],
+            ["1. Setup", "2. Interview", "3. Coach", "4. Feedback", "5. Report"],
         )
         self.assertIn("← Back to Home", [b.label for b in at.sidebar.button])
 
@@ -40,7 +42,7 @@ class TestNavigationAndLanding(unittest.TestCase):
         at.sidebar.button(key="back_to_home_btn").click().run(timeout=10)
         self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
         self.assertEqual(len(at.tabs), 0)
-        self.assertIn("🚀 Enter Workspace", [b.label for b in at.button])
+        self.assertIn("Enter Workspace", [b.label for b in at.button])
 
     def test_direct_workspace_initializes_session_state(self):
         at = AppTest.from_file(APP_PATH).switch_page("views/workspace.py").run(timeout=10)
@@ -96,12 +98,26 @@ class TestNavigationAndLanding(unittest.TestCase):
         try:
             at = AppTest.from_file(APP_PATH).run(timeout=10)
             self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
-            self.assertIn("🚀 Enter Workspace", [b.label for b in at.button])
+            self.assertIn("Enter Workspace", [b.label for b in at.button])
         finally:
             if original is not None:
                 sys.modules["utils.ui_components"] = original
             else:
                 sys.modules.pop("utils.ui_components", None)
+
+    def test_no_emoticons_in_project_files(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        offenders = []
+        for path in root.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in {".py", ".md", ".json"}:
+                continue
+            rel = path.relative_to(root).as_posix()
+            if rel.startswith(("venv/", ".git/", "docs/superpowers/", ".worktrees/")):
+                continue
+            matches = EMOJI_PATTERN.findall(path.read_text(encoding="utf-8"))
+            if matches:
+                offenders.append(f"{rel}: {''.join(matches)}")
+        self.assertEqual(offenders, [])
 
 
 if __name__ == "__main__":

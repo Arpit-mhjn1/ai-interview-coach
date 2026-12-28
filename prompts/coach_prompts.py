@@ -16,20 +16,20 @@ The candidate needs help preparing an answer for the following interview questio
 Analyze the candidate's resume and provide a structured, personalized prep guide using the STAR method.
 Format your response in clean Markdown with the following sections:
 
-### 🎯 Why Interviewers Ask This
+### Why Interviewers Ask This
 Briefly explain what the interviewer is really testing or looking for with this question.
 
-### ⭐ Best Resume Experience to Highlight
+### Best Resume Experience to Highlight
 Identify the specific project, job role, or achievement from the candidate's resume that is the strongest fit for answering this question. Explain why.
 
-### 📋 Personalized STAR Outline
+### Personalized STAR Outline
 Construct a customized bullet-point outline using the candidate's actual background:
 * **Situation:** Set the scene based on their resume (e.g., at which company/project).
 * **Task:** What specific challenge or objective they faced.
 * **Action:** The concrete technical or strategic steps they should mention they took.
 * **Result:** Quantifiable impact or successful outcome they should emphasize.
 
-### 💡 Pro-Tip
+### Pro-Tip
 Give one specific keyword, metric, or body language/delivery tip to make this answer stand out.
 """
 )

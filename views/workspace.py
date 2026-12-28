@@ -13,7 +13,7 @@ from utils.ui_components import (
 
 # --- Sidebar Configuration ---
 with st.sidebar:
-    st.title("⚙️ Configuration")
+    st.title("Configuration")
 
     st.markdown("### Info")
     st.info("Using Groq Llama 3 for ultra-fast, free generation.")
@@ -28,7 +28,7 @@ st.markdown("")  # spacing
 
 # Tab navigation to simulate steps
 tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["1. Setup", "2. Interview", "3. 🤖 Coach", "4. Feedback", "5. Report"]
+    ["1. Setup", "2. Interview", "3. Coach", "4. Feedback", "5. Report"]
 )
 
 with tab1:
@@ -153,12 +153,12 @@ with tab2:
             st.info(st.session_state.questions[q_idx])
 
             # --- AI Coach Prep Section ---
-            with st.expander("💡 Need Help Preparing Your Answer? Ask Your AI Coach"):
+            with st.expander("Need Help Preparing Your Answer? Ask Your AI Coach"):
                 st.markdown(
                     "Get custom STAR talking points tailored to your uploaded resume for this question."
                 )
                 if st.button(
-                    "✨ Generate Personalized STAR Talking Points",
+                    "Generate Personalized STAR Talking Points",
                     key=f"coach_btn_{q_idx}",
                 ):
                     try:
@@ -237,13 +237,13 @@ with tab2:
 
 
 with tab3:
-    st.header("Step 3: 🤖 Personalized AI Prep Coach ('Coach Alex')")
+    st.header("Step 3: Personalized AI Prep Coach ('Coach Alex')")
     st.write(
         "Chat with your personal AI mentor! Ask for help brainstorming answers, structuring your background, negotiating salary, or overcoming interview anxiety."
     )
 
     if not st.session_state.resume_text:
-        st.warning("⚠️ For the most personalized advice, please upload your resume in Step 1!")
+        st.warning("For the most personalized advice, please upload your resume in Step 1!")
 
     # Display chat messages from history
     for message in st.session_state.coach_chat_history:
@@ -279,7 +279,7 @@ with tab3:
 
     if st.session_state.coach_chat_history:
         st.markdown("---")
-        if st.button("🗑️ Clear Coach Chat"):
+        if st.button("Clear Coach Chat"):
             st.session_state.coach_chat_history = []
             st.rerun()
 
@@ -349,15 +349,15 @@ with tab5:
 
         if final_average >= 8:
             st.balloons()
-            st.markdown("### Outstanding Performance! 🌟")
+            st.markdown("### Outstanding Performance!")
             st.write("You are well-prepared for this role.")
         elif final_average >= 6:
-            st.markdown("### Good Job! 👍")
+            st.markdown("### Good Job!")
             st.write(
                 "You have a solid foundation, but there is room for improvement in some areas."
             )
         else:
-            st.markdown("### Keep Practicing! 📚")
+            st.markdown("### Keep Practicing!")
             st.write("Review the feedback carefully and practice your responses.")
 
         st.markdown("### Overall Recommendations")
