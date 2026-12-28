@@ -119,6 +119,19 @@ class TestNavigationAndLanding(unittest.TestCase):
                 offenders.append(f"{rel}: {''.join(matches)}")
         self.assertEqual(offenders, [])
 
+    def test_homepage_puts_hero_and_cta_in_full_viewport_fold(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        home_src = (root / "views" / "home.py").read_text(encoding="utf-8")
+        self.assertIn('key="hero_fold"', home_src)
+        self.assertIn(".st-key-hero_fold", home_src)
+        self.assertIn("100dvh", home_src)
+        self.assertIn("justify-content: center", home_src)
+        fold_pos = home_src.index('key="hero_fold"')
+        cta_pos = home_src.index('key="enter_workspace_hero"')
+        cap_pos = home_src.index("Key Capabilities")
+        self.assertLess(fold_pos, cta_pos)
+        self.assertLess(cta_pos, cap_pos)
+
 
 if __name__ == "__main__":
     unittest.main()

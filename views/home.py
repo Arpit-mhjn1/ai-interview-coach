@@ -40,6 +40,22 @@ st.markdown(
         padding-top: 2rem !important;
         padding-bottom: 3rem !important;
     }
+    .st-key-hero_fold,
+    .st-key-hero_fold > [data-testid="stVerticalBlock"] {
+        min-height: calc(100dvh - 5rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .st-key-hero_fold {
+        margin-bottom: 2rem;
+    }
+    @media screen and (max-width: 768px) {
+        .st-key-hero_fold,
+        .st-key-hero_fold > [data-testid="stVerticalBlock"] {
+            min-height: calc(100dvh - 4rem);
+        }
+    }
     div.stButton > button[kind="primary"],
     div.stButton > button[data-testid="stBaseButton-primary"] {
         background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
@@ -62,22 +78,21 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- Hero Section ---
-render_landing_hero_header()
+# --- Hero Section (First Viewport) ---
+with st.container(key="hero_fold"):
+    render_landing_hero_header()
 
-_, hero_cta_col, _ = st.columns([1.5, 2, 1.5])
-with hero_cta_col:
-    if st.button(
-        "Enter Workspace",
-        type="primary",
-        key="enter_workspace_hero",
-        use_container_width=True,
-    ):
-        st.switch_page("views/workspace.py")
+    _, hero_cta_col, _ = st.columns([1.5, 2, 1.5])
+    with hero_cta_col:
+        if st.button(
+            "Enter Workspace",
+            type="primary",
+            key="enter_workspace_hero",
+            use_container_width=True,
+        ):
+            st.switch_page("views/workspace.py")
 
-st.markdown("")
-
-# --- Key Capabilities ---
+# --- Key Capabilities (Below the Fold) ---
 st.markdown("### Key Capabilities")
 render_landing_features()
 
