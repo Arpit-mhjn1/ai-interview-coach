@@ -153,6 +153,34 @@ class TestNavigationAndLanding(unittest.TestCase):
         self.assertIn('[data-testid="stMetricValue"]', app_src)
         self.assertIn('[data-testid="stExpander"]', app_src)
 
+    def test_homepage_places_scroll_tie_stage_between_hero_and_capabilities(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        home_src = (root / "views" / "home.py").read_text(encoding="utf-8")
+        self.assertIn('"render_scroll_tie_stage"', home_src)
+        self.assertIn("render_scroll_tie_stage()", home_src)
+        cta_pos = home_src.index('key="enter_workspace_hero"')
+        stage_pos = home_src.index("render_scroll_tie_stage()")
+        cap_pos = home_src.index("Key Capabilities")
+        self.assertLess(cta_pos, stage_pos)
+        self.assertLess(stage_pos, cap_pos)
+
+    def test_homepage_recovers_from_stale_ui_components_with_missing_scroll_stage(self):
+        original = sys.modules.get("utils.ui_components")
+        stale = types.ModuleType("utils.ui_components")
+        stale.render_landing_features = lambda: None
+        stale.render_landing_hero_header = lambda: None
+        stale.render_landing_workflow = lambda: None
+        sys.modules["utils.ui_components"] = stale
+        try:
+            at = AppTest.from_file(APP_PATH).run(timeout=10)
+            self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+            self.assertIn("Enter Workspace", [b.label for b in at.button])
+        finally:
+            if original is not None:
+                sys.modules["utils.ui_components"] = original
+            else:
+                sys.modules.pop("utils.ui_components", None)
+
 
 if __name__ == "__main__":
     unittest.main()

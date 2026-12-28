@@ -13,6 +13,7 @@ _REQUIRED_UI_EXPORTS = (
     "render_landing_features",
     "render_landing_hero_header",
     "render_landing_workflow",
+    "render_scroll_tie_stage",
 )
 if not all(hasattr(_ui_components, name) for name in _REQUIRED_UI_EXPORTS):
     importlib.invalidate_caches()
@@ -25,6 +26,7 @@ if not all(hasattr(_ui_components, name) for name in _REQUIRED_UI_EXPORTS):
 render_landing_features = _ui_components.render_landing_features
 render_landing_hero_header = _ui_components.render_landing_hero_header
 render_landing_workflow = _ui_components.render_landing_workflow
+render_scroll_tie_stage = _ui_components.render_scroll_tie_stage
 
 # --- Homepage Chrome (Full-Bleed Without Sidebar) & CTA Polish ---
 st.markdown(
@@ -86,6 +88,9 @@ with st.container(key="hero_fold"):
         "</span></div>",
         unsafe_allow_html=True,
     )
+
+# --- Scroll-Scrubbed Tie-Adjust Stage ---
+render_scroll_tie_stage()
 
 # --- Key Capabilities (Below the Fold) ---
 st.markdown("### Key Capabilities")
