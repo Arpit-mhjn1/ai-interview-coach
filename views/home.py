@@ -58,23 +58,6 @@ st.markdown(
             min-height: calc(100dvh - 4rem);
         }
     }
-    div.stButton > button[kind="primary"],
-    div.stButton > button[data-testid="stBaseButton-primary"] {
-        background: linear-gradient(135deg, #f97316 0%, #fb923c 55%, #ea580c 100%) !important;
-        border: none !important;
-        color: #fafaf9 !important;
-        font-weight: 700 !important;
-        font-size: 16px !important;
-        min-height: 52px !important;
-        border-radius: 12px !important;
-        box-shadow: 0 12px 28px -6px rgba(249, 115, 22, 0.68) !important;
-        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
-    }
-    div.stButton > button[kind="primary"]:hover,
-    div.stButton > button[data-testid="stBaseButton-primary"]:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 16px 34px -6px rgba(249, 115, 22, 0.85) !important;
-    }
 </style>
 """,
     unsafe_allow_html=True,

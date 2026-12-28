@@ -122,6 +122,7 @@ class TestNavigationAndLanding(unittest.TestCase):
     def test_homepage_puts_hero_and_cta_in_full_viewport_fold(self):
         root = pathlib.Path(__file__).resolve().parents[1]
         home_src = (root / "views" / "home.py").read_text(encoding="utf-8")
+        app_src = (root / "app.py").read_text(encoding="utf-8")
         self.assertIn('key="hero_fold"', home_src)
         self.assertIn(".st-key-hero_fold", home_src)
         self.assertIn("max-width: 1360px", home_src)
@@ -129,8 +130,8 @@ class TestNavigationAndLanding(unittest.TestCase):
         self.assertIn("justify-content: center", home_src)
         self.assertIn("Scroll down to explore capabilities", home_src)
         self.assertIn("#fafaf9", home_src)
-        self.assertIn("#f97316", home_src)
-        self.assertIn("#ea580c", home_src)
+        self.assertIn("#f97316", app_src)
+        self.assertIn("#ea580c", app_src)
         self.assertNotIn("border: 1px", home_src)
         self.assertNotIn("border-top:", home_src)
         fold_pos = home_src.index('key="hero_fold"')
@@ -138,6 +139,19 @@ class TestNavigationAndLanding(unittest.TestCase):
         cap_pos = home_src.index("Key Capabilities")
         self.assertLess(fold_pos, cta_pos)
         self.assertLess(cta_pos, cap_pos)
+
+    def test_shared_theme_applies_borderless_tangerine_workspace_styles(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        app_src = (root / "app.py").read_text(encoding="utf-8")
+        self.assertIn("#fafaf9", app_src)
+        self.assertIn("#f97316", app_src)
+        self.assertIn("#fb923c", app_src)
+        self.assertIn("border: none !important;", app_src)
+        self.assertIn("border-right: none !important;", app_src)
+        self.assertNotIn("border: 1px", app_src)
+        self.assertNotIn("border-right: 1px", app_src)
+        self.assertIn('[data-testid="stMetricValue"]', app_src)
+        self.assertIn('[data-testid="stExpander"]', app_src)
 
 
 if __name__ == "__main__":

@@ -18,39 +18,102 @@ st.set_page_config(
 
 
 def apply_shared_theme() -> None:
-    """Inject the unified Dark Cyber global and mobile-responsive CSS."""
+    """Inject the unified Paper White + Tangerine borderless global and mobile CSS."""
     st.markdown(
         """
 <style>
-    /* Global App Background matching Hero Banner (#0f172a Deep Slate / Indigo) */
+    /* Global App Background (#0f172a Deep Slate) & Paper White Typography */
     .stApp {
         background-color: #0f172a !important;
-        color: #f8fafc !important;
+        color: #fafaf9 !important;
     }
-    /* Ensure clean typography contrast */
     h1, h2, h3, h4, h5, h6, p, label, span {
-        color: #f8fafc;
+        color: #fafaf9;
     }
-    /* Aesthetic Tab Bar matching Hero Banner */
+    /* Shared Primary & Secondary Buttons */
+    div.stButton > button[kind="primary"],
+    div.stButton > button[data-testid="stBaseButton-primary"] {
+        background: linear-gradient(135deg, #f97316 0%, #fb923c 55%, #ea580c 100%) !important;
+        border: none !important;
+        color: #fafaf9 !important;
+        font-weight: 700 !important;
+        font-size: 16px !important;
+        min-height: 50px !important;
+        border-radius: 12px !important;
+        box-shadow: 0 12px 28px -6px rgba(249, 115, 22, 0.65) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    div.stButton > button[kind="primary"]:hover,
+    div.stButton > button[data-testid="stBaseButton-primary"]:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 34px -6px rgba(249, 115, 22, 0.85) !important;
+    }
+    div.stButton > button:not([kind="primary"]):not([data-testid="stBaseButton-primary"]) {
+        background: rgba(250, 250, 249, 0.08) !important;
+        border: none !important;
+        color: #fafaf9 !important;
+        font-weight: 600 !important;
+        border-radius: 10px !important;
+        transition: background 0.18s ease, transform 0.18s ease !important;
+    }
+    div.stButton > button:not([kind="primary"]):not([data-testid="stBaseButton-primary"]):hover {
+        background: rgba(249, 115, 22, 0.24) !important;
+        transform: translateY(-1px);
+    }
+    /* Borderless Tab Bar with Tangerine Active Tab */
     div[data-baseweb="tab-list"] {
-        background-color: rgba(30, 27, 75, 0.45) !important;
+        background-color: rgba(15, 23, 42, 0.85) !important;
         border-radius: 12px;
         padding: 6px;
-        border: 1px solid rgba(139, 92, 246, 0.2);
+        border: none !important;
+        box-shadow: 0 10px 24px -10px rgba(2, 6, 23, 0.75);
     }
     div[data-baseweb="tab"] {
-        color: #c7d2fe !important;
+        color: #cbd5e1 !important;
         font-weight: 600 !important;
     }
     div[aria-selected="true"] {
-        background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(99, 102, 241, 0.35)) !important;
-        color: #ffffff !important;
+        background: linear-gradient(135deg, #f97316 0%, #fb923c 55%, #ea580c 100%) !important;
+        color: #fafaf9 !important;
         border-radius: 8px !important;
+        box-shadow: 0 6px 16px -4px rgba(249, 115, 22, 0.55) !important;
     }
-    /* Sidebar matching deep indigo aesthetic */
+    /* Borderless Sidebar */
     section[data-testid="stSidebar"] {
-        background-color: #111827 !important;
-        border-right: 1px solid rgba(139, 92, 246, 0.2);
+        background-color: #0b1120 !important;
+        border-right: none !important;
+        box-shadow: 6px 0 24px -10px rgba(2, 6, 23, 0.85);
+    }
+    /* Borderless Workspace Cards, Inputs, Alerts, Expanders, & Metrics */
+    [data-testid="stExpander"],
+    [data-testid="stFileUploaderDropzone"],
+    [data-testid="stAlert"],
+    [data-testid="stMetric"] {
+        border: none !important;
+        border-radius: 14px !important;
+        background-color: rgba(30, 27, 75, 0.55) !important;
+        box-shadow: 0 10px 24px -12px rgba(2, 6, 23, 0.75);
+    }
+    [data-testid="stMetric"] {
+        padding: 14px 16px !important;
+    }
+    [data-testid="stMetricLabel"] {
+        color: #fafaf9 !important;
+    }
+    [data-testid="stMetricValue"] {
+        color: #fb923c !important;
+        font-weight: 800 !important;
+    }
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="textarea"] > div,
+    div[data-baseweb="select"] > div {
+        border: none !important;
+        border-radius: 10px !important;
+        background-color: rgba(30, 41, 59, 0.72) !important;
+        color: #fafaf9 !important;
+    }
+    [data-testid="stProgress"] > div > div > div {
+        background: linear-gradient(90deg, #f97316, #fb923c) !important;
     }
 
     /* Mobile & Tablet Layout Optimization */

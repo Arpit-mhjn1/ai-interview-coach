@@ -13,7 +13,9 @@ class TestUiComponents(unittest.TestCase):
             stats=[("50ms", "Groq Latency"), ("5-Step", "Guided Flow")],
         )
         self.assertIn("META LLAMA 3.3 70B POWERED", html_out)
-        self.assertIn("AI Interview Coach &amp; Career Mentor", html_out)
+        self.assertIn("AI Interview Coach", html_out)
+        self.assertIn("&amp; Career Mentor", html_out)
+        self.assertIn('<span class="title-accent">&amp; Career Mentor</span>', html_out)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html_out)
         self.assertNotIn("<script>alert(1)</script>", html_out)
         self.assertIn("50ms", html_out)
@@ -38,7 +40,14 @@ class TestUiComponents(unittest.TestCase):
         mock_html.assert_called_once()
         rendered_html, kwargs = mock_html.call_args.args[0], mock_html.call_args.kwargs
         self.assertEqual(kwargs.get("height"), 240)
-        self.assertIn("AI Interview Coach &amp; Career Mentor", rendered_html)
+        self.assertIn("AI Interview Coach", rendered_html)
+        self.assertIn("Career Mentor", rendered_html)
+        self.assertIn("title-accent", rendered_html)
+        self.assertIn("#fafaf9", rendered_html)
+        self.assertIn("#f97316", rendered_html)
+        self.assertIn("border: none;", rendered_html)
+        self.assertNotIn("border: 1px", rendered_html)
+        self.assertNotIn("border-color:", rendered_html)
 
     def test_render_landing_hero_header_uses_content_height_iframe(self):
         with patch("utils.ui_components.st.iframe") as mock_iframe:
@@ -101,6 +110,39 @@ class TestUiComponents(unittest.TestCase):
         self.assertIn("#f97316", markup)
         self.assertIn("border:none;", markup)
         self.assertNotIn("border-left:", markup)
+
+    def test_render_js_interview_timer_uses_borderless_tangerine_theme(self):
+        with patch("utils.ui_components.components.html") as mock_html:
+            ui_components.render_js_interview_timer()
+        mock_html.assert_called_once()
+        rendered_html = mock_html.call_args.args[0]
+        self.assertIn("border: none;", rendered_html)
+        self.assertNotIn("border: 1px", rendered_html)
+        self.assertIn("#fafaf9", rendered_html)
+        self.assertIn("#f97316", rendered_html)
+        self.assertIn("#fb923c", rendered_html)
+
+    def test_render_js_radar_chart_uses_borderless_tangerine_theme(self):
+        evaluations = {
+            0: {
+                "scores": {
+                    "overall": 8.5,
+                    "relevance": 9.0,
+                    "structure": 8.0,
+                    "depth": 8.5,
+                    "communication": 8.5,
+                }
+            }
+        }
+        with patch("utils.ui_components.components.html") as mock_html:
+            ui_components.render_js_radar_chart(evaluations)
+        mock_html.assert_called_once()
+        rendered_html = mock_html.call_args.args[0]
+        self.assertIn("border: none;", rendered_html)
+        self.assertIn("borderWidth: 0", rendered_html)
+        self.assertNotIn("border: 1px", rendered_html)
+        self.assertIn("#fafaf9", rendered_html)
+        self.assertIn("rgba(249, 115, 22", rendered_html)
 
 
 if __name__ == "__main__":

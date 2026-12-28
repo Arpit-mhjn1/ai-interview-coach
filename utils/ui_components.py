@@ -15,6 +15,13 @@ def _build_particle_hero_html(
     safe_badge = html.escape(badge_text)
     safe_title = html.escape(title)
     safe_subtitle = html.escape(subtitle)
+    if "&amp;" in safe_title:
+        lead, accent = safe_title.split("&amp;", 1)
+        heading_markup = (
+            f'{lead.strip()} <span class="title-accent">&amp;{accent}</span>'
+        )
+    else:
+        heading_markup = f'<span class="title-accent">{safe_title}</span>'
     stat_cards_html = "\n".join(
         f"""          <div class="stat-card" onclick="triggerGlow(this)">
             <div class="stat-num">{html.escape(num)}</div>
@@ -234,13 +241,6 @@ def _build_particle_hero_html(
           .hero-stats { grid-template-columns: 1fr; }
         }
         """
-        if "&amp;" in safe_title:
-            lead, accent = safe_title.split("&amp;", 1)
-            heading_markup = (
-                f'{lead.strip()} <span class="title-accent">&amp;{accent}</span>'
-            )
-        else:
-            heading_markup = f'<span class="title-accent">{safe_title}</span>'
         highlights = "".join(
             f'<span class="highlight-chip"><span class="chip-dot"></span>{html.escape(item)}</span>'
             for item in (
@@ -280,16 +280,44 @@ def _build_particle_hero_html(
     else:
         extra_css = """
         .hero-container {
-          border: 1px solid rgba(139, 92, 246, 0.3);
+          background:
+            radial-gradient(circle at 88% 14%, rgba(249, 115, 22, 0.24), transparent 44%),
+            linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 27, 75, 0.88) 55%, rgba(15, 23, 42, 0.94) 100%);
+          border: none;
+          box-shadow: 0 14px 32px -12px rgba(249, 115, 22, 0.22), 0 10px 24px -10px rgba(2, 6, 23, 0.8);
         }
         .badge {
-          border: 1px solid rgba(129, 140, 248, 0.4);
+          background: rgba(249, 115, 22, 0.2);
+          border: none;
+          color: #fafaf9;
+        }
+        .pulse-dot {
+          background: #f97316;
+          box-shadow: 0 0 12px #f97316;
+        }
+        h1 {
+          color: #fafaf9;
+          background: none;
+          -webkit-background-clip: border-box;
+          -webkit-text-fill-color: #fafaf9;
+        }
+        h1 .title-accent {
+          background: linear-gradient(120deg, #fb923c 0%, #f97316 55%, #fdba74 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
         }
         .stat-card {
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(249, 115, 22, 0.12);
+          border: none;
+        }
+        .stat-num {
+          color: #fb923c;
+        }
+        .stat-label {
+          color: #fafaf9;
         }
         .stat-card:hover {
-          border-color: rgba(139, 92, 246, 0.6);
+          background: rgba(249, 115, 22, 0.22);
         }
         @media (max-width: 768px) {
           .hero-container { flex-direction: column; align-items: flex-start; padding: 20px; }
@@ -305,7 +333,7 @@ def _build_particle_hero_html(
             <span class="pulse-dot"></span>
             {safe_badge}
           </div>
-          <h1>{safe_title}</h1>
+          <h1>{heading_markup}</h1>
           <p>{safe_subtitle}</p>
         </div>
         <div class="hero-stats">
@@ -657,14 +685,15 @@ def render_js_interview_timer():
           font-family: 'Outfit', sans-serif;
         }
         .timer-box {
-          background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(30, 41, 59, 0.7) 100%);
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.85) 100%);
+          border: none;
           border-radius: 14px;
           padding: 12px 20px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          color: #f8fafc;
+          color: #fafaf9;
+          box-shadow: 0 10px 24px -10px rgba(2, 6, 23, 0.75);
         }
         .timer-left {
           display: flex;
@@ -674,12 +703,12 @@ def render_js_interview_timer():
         .timer-display {
           font-size: 24px;
           font-weight: 700;
-          color: #38bdf8;
+          color: #fb923c;
           font-variant-numeric: tabular-nums;
         }
         .timer-label {
           font-size: 12px;
-          color: #94a3b8;
+          color: #fafaf9;
           line-height: 1.2;
         }
         .timer-controls {
@@ -687,9 +716,9 @@ def render_js_interview_timer():
           gap: 8px;
         }
         .btn {
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          color: #e2e8f0;
+          background: rgba(250, 250, 249, 0.09);
+          border: none;
+          color: #fafaf9;
           padding: 6px 14px;
           border-radius: 8px;
           font-size: 13px;
@@ -698,16 +727,16 @@ def render_js_interview_timer():
           transition: all 0.2s ease;
         }
         .btn:hover {
-          background: rgba(56, 189, 248, 0.2);
-          border-color: #38bdf8;
-          color: #ffffff;
+          background: rgba(249, 115, 22, 0.24);
+          color: #fafaf9;
         }
         .btn-primary {
-          background: linear-gradient(135deg, #4f46e5, #7c3aed);
+          background: linear-gradient(135deg, #f97316, #ea580c);
           border: none;
+          box-shadow: 0 6px 16px -4px rgba(249, 115, 22, 0.55);
         }
         .btn-primary:hover {
-          background: linear-gradient(135deg, #4338ca, #6d28d9);
+          background: linear-gradient(135deg, #fb923c, #f97316);
         }
       </style>
     </head>
@@ -737,7 +766,7 @@ def render_js_interview_timer():
           if (currentSeconds <= 30) {
             disp.style.color = '#f87171';
           } else {
-            disp.style.color = '#38bdf8';
+            disp.style.color = '#fb923c';
           }
         }
 
@@ -823,13 +852,13 @@ def render_js_radar_chart(evaluations):
           padding: 10px;
         }}
         .chart-card {{
-          background: rgba(15, 23, 42, 0.7);
-          border: 1px solid rgba(139, 92, 246, 0.3);
+          background: rgba(15, 23, 42, 0.82);
+          border: none;
           border-radius: 16px;
           padding: 20px;
           width: 100%;
           max-width: 600px;
-          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 14px 32px -10px rgba(2, 6, 23, 0.75);
         }}
       </style>
     </head>
@@ -841,8 +870,8 @@ def render_js_radar_chart(evaluations):
       <script>
         const ctx = document.getElementById('scoreChart').getContext('2d');
         const gradient = ctx.createLinearGradient(0, 0, 0, 230);
-        gradient.addColorStop(0, 'rgba(139, 92, 246, 0.85)');
-        gradient.addColorStop(1, 'rgba(6, 182, 212, 0.4)');
+        gradient.addColorStop(0, 'rgba(249, 115, 22, 0.92)');
+        gradient.addColorStop(1, 'rgba(251, 146, 60, 0.38)');
 
         new Chart(ctx, {{
           type: 'bar',
@@ -852,8 +881,7 @@ def render_js_radar_chart(evaluations):
               label: 'Average Score (out of 10)',
               data: {json.dumps(values)},
               backgroundColor: gradient,
-              borderColor: '#c084fc',
-              borderWidth: 1.5,
+              borderWidth: 0,
               borderRadius: 8
             }}]
           }},
@@ -862,19 +890,19 @@ def render_js_radar_chart(evaluations):
             maintainAspectRatio: false,
             plugins: {{
               legend: {{
-                labels: {{ color: '#e2e8f0', font: {{ family: 'Outfit', size: 13 }} }}
+                labels: {{ color: '#fafaf9', font: {{ family: 'Outfit', size: 13 }} }}
               }}
             }},
             scales: {{
               y: {{
                 min: 0,
                 max: 10,
-                grid: {{ color: 'rgba(255, 255, 255, 0.08)' }},
-                ticks: {{ color: '#94a3b8', font: {{ family: 'Outfit' }} }}
+                grid: {{ color: 'rgba(250, 250, 249, 0.08)' }},
+                ticks: {{ color: '#cbd5e1', font: {{ family: 'Outfit' }} }}
               }},
               x: {{
                 grid: {{ display: false }},
-                ticks: {{ color: '#f8fafc', font: {{ family: 'Outfit', size: 12, weight: '600' }} }}
+                ticks: {{ color: '#fafaf9', font: {{ family: 'Outfit', size: 12, weight: '600' }} }}
               }}
             }}
           }}
