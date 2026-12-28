@@ -61,19 +61,19 @@ st.markdown(
     div.stButton > button[kind="primary"],
     div.stButton > button[data-testid="stBaseButton-primary"] {
         background: linear-gradient(135deg, #f97316 0%, #fb923c 55%, #ea580c 100%) !important;
-        border: 1px solid rgba(250, 250, 249, 0.38) !important;
+        border: none !important;
         color: #fafaf9 !important;
         font-weight: 700 !important;
         font-size: 16px !important;
         min-height: 52px !important;
         border-radius: 12px !important;
-        box-shadow: 0 12px 28px -6px rgba(249, 115, 22, 0.68), inset 0 1px 0 rgba(250, 250, 249, 0.32) !important;
+        box-shadow: 0 12px 28px -6px rgba(249, 115, 22, 0.68) !important;
         transition: transform 0.18s ease, box-shadow 0.18s ease !important;
     }
     div.stButton > button[kind="primary"]:hover,
     div.stButton > button[data-testid="stBaseButton-primary"]:hover {
         transform: translateY(-1px);
-        box-shadow: 0 16px 34px -6px rgba(249, 115, 22, 0.85), inset 0 1px 0 rgba(250, 250, 249, 0.45) !important;
+        box-shadow: 0 16px 34px -6px rgba(249, 115, 22, 0.85) !important;
     }
 </style>
 """,
@@ -97,7 +97,7 @@ with st.container(key="hero_fold"):
     st.markdown(
         "<div style='text-align: center; margin-top: 12px;'>"
         "<span style='display: inline-block; padding: 5px 14px; border-radius: 9999px; "
-        "background: rgba(250, 250, 249, 0.06); border: 1px solid rgba(249, 115, 22, 0.45); "
+        "background: rgba(250, 250, 249, 0.08); border: none; "
         "color: #fafaf9; font-size: 13px; letter-spacing: 0.3px;'>"
         "Scroll down to explore capabilities <span style='color: #fb923c; font-weight: 700;'>↓</span>"
         "</span></div>",
@@ -117,12 +117,12 @@ st.markdown(
     """
 <div style="
     background: linear-gradient(135deg, rgba(30, 27, 75, 0.76), rgba(15, 23, 42, 0.9));
-    border: 1px solid rgba(250, 250, 249, 0.18);
-    border-top: 3px solid #f97316;
+    border: none;
     border-radius: 16px;
     padding: 20px 24px;
     text-align: center;
     margin-bottom: 14px;
+    box-shadow: 0 14px 32px -12px rgba(2, 6, 23, 0.8);
 ">
     <div style="font-size: 20px; font-weight: 700; color: #fafaf9; margin-bottom: 4px;">
         Ready to practice?

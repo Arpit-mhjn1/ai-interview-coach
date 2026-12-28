@@ -61,8 +61,8 @@ def _build_particle_hero_html(
             radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.28), transparent 46%),
             radial-gradient(circle at 12% 88%, rgba(249, 115, 22, 0.12), transparent 38%),
             linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 27, 75, 0.88) 55%, rgba(15, 23, 42, 0.94) 100%);
-          border: 1px solid rgba(251, 146, 60, 0.45);
-          box-shadow: 0 16px 40px -12px rgba(249, 115, 22, 0.24), inset 0 1px 1px rgba(250, 250, 249, 0.22);
+          border: none;
+          box-shadow: 0 20px 44px -14px rgba(249, 115, 22, 0.24), 0 12px 30px -12px rgba(2, 6, 23, 0.8);
         }
         .hero-topbar {
           position: relative;
@@ -74,8 +74,8 @@ def _build_particle_hero_html(
           gap: 12px;
         }
         .badge {
-          background: rgba(249, 115, 22, 0.18);
-          border: 1px solid rgba(249, 115, 22, 0.55);
+          background: rgba(249, 115, 22, 0.2);
+          border: none;
           color: #fafaf9;
         }
         .pulse-dot {
@@ -88,8 +88,8 @@ def _build_particle_hero_html(
           gap: 8px;
         }
         .stack-pill {
-          background: rgba(250, 250, 249, 0.08);
-          border: 1px solid rgba(250, 250, 249, 0.24);
+          background: rgba(250, 250, 249, 0.09);
+          border: none;
           color: #fafaf9;
           padding: 5px 12px;
           border-radius: 9999px;
@@ -135,10 +135,10 @@ def _build_particle_hero_html(
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: rgba(249, 115, 22, 0.16);
-          border: 1.5px solid rgba(249, 115, 22, 0.65);
+          background: rgba(249, 115, 22, 0.18);
+          border: none;
           color: #fafaf9;
-          padding: 7px 14px;
+          padding: 8px 14px;
           border-radius: 10px;
           font-size: 13px;
           font-weight: 600;
@@ -151,13 +151,12 @@ def _build_particle_hero_html(
           box-shadow: 0 0 8px #f97316;
         }
         .hero-preview {
-          background: rgba(15, 23, 42, 0.78);
+          background: rgba(15, 23, 42, 0.8);
           backdrop-filter: blur(12px);
-          border: 1px solid rgba(250, 250, 249, 0.2);
-          border-top: 3px solid #f97316;
+          border: none;
           border-radius: 16px;
           padding: 20px 22px;
-          box-shadow: 0 18px 36px -14px rgba(249, 115, 22, 0.22);
+          box-shadow: 0 18px 36px -14px rgba(249, 115, 22, 0.26);
         }
         .preview-head {
           display: flex;
@@ -177,7 +176,7 @@ def _build_particle_hero_html(
           font-weight: 700;
           color: #fafaf9;
           background: #f97316;
-          border: 1px solid rgba(250, 250, 249, 0.28);
+          border: none;
           border-radius: 9999px;
           padding: 3px 11px;
           box-shadow: 0 4px 12px rgba(249, 115, 22, 0.45);
@@ -213,8 +212,8 @@ def _build_particle_hero_html(
           gap: 10px;
         }
         .stat-card {
-          background: rgba(249, 115, 22, 0.1);
-          border: 1px solid rgba(251, 146, 60, 0.42);
+          background: rgba(249, 115, 22, 0.12);
+          border: none;
         }
         .stat-num {
           color: #fb923c;
@@ -223,8 +222,7 @@ def _build_particle_hero_html(
           color: #fafaf9;
         }
         .stat-card:hover {
-          border-color: #fafaf9;
-          background: rgba(249, 115, 22, 0.2);
+          background: rgba(249, 115, 22, 0.22);
         }
         @media (max-width: 900px) {
           .hero-container { min-height: auto; padding: 24px 20px; gap: 20px; }
@@ -281,6 +279,18 @@ def _build_particle_hero_html(
         num_particles = 55
     else:
         extra_css = """
+        .hero-container {
+          border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        .badge {
+          border: 1px solid rgba(129, 140, 248, 0.4);
+        }
+        .stat-card {
+          border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stat-card:hover {
+          border-color: rgba(139, 92, 246, 0.6);
+        }
         @media (max-width: 768px) {
           .hero-container { flex-direction: column; align-items: flex-start; padding: 20px; }
           .hero-content { max-width: 100%; }
@@ -320,7 +330,6 @@ def _build_particle_hero_html(
         .hero-container {{
           position: relative;
           background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.85) 50%, rgba(15, 23, 42, 0.9) 100%);
-          border: 1px solid rgba(139, 92, 246, 0.3);
           border-radius: 18px;
           padding: 18px 24px;
           box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
@@ -351,7 +360,6 @@ def _build_particle_hero_html(
           align-items: center;
           gap: 6px;
           background: rgba(99, 102, 241, 0.15);
-          border: 1px solid rgba(129, 140, 248, 0.4);
           padding: 4px 12px;
           border-radius: 9999px;
           font-size: 11px;
@@ -401,16 +409,14 @@ def _build_particle_hero_html(
         .stat-card {{
           background: rgba(255, 255, 255, 0.04);
           backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.08);
           padding: 10px 14px;
           border-radius: 12px;
           text-align: center;
-          transition: transform 0.3s ease, border-color 0.3s ease;
+          transition: transform 0.3s ease, background 0.3s ease;
           cursor: pointer;
         }}
         .stat-card:hover {{
           transform: translateY(-2px);
-          border-color: rgba(139, 92, 246, 0.6);
           background: rgba(255, 255, 255, 0.08);
         }}
         .stat-num {{
@@ -496,10 +502,10 @@ def _build_particle_hero_html(
 
         function triggerGlow(card) {{
           card.style.transform = 'scale(1.06)';
-          card.style.borderColor = '#c084fc';
+          card.style.boxShadow = '0 0 18px rgba(249, 115, 22, 0.45)';
           setTimeout(() => {{
             card.style.transform = '';
-            card.style.borderColor = '';
+            card.style.boxShadow = '';
           }}, 300);
         }}
       </script>
@@ -583,12 +589,12 @@ def render_landing_features() -> None:
     markup = (
         "<style>"
         ".landing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:8px 0 24px 0;}"
-        ".landing-card{background:rgba(15,23,42,0.78);border:1px solid rgba(250,250,249,0.16);border-top:2px solid rgba(249,115,22,0.55);border-radius:16px;"
-        "padding:22px 24px;box-shadow:0 10px 25px -8px rgba(15,23,42,0.6),inset 0 1px 0 rgba(250,250,249,0.12);"
-        "transition:transform 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease;}"
-        ".landing-card:hover{transform:translateY(-2px);border-color:#fb923c;box-shadow:0 14px 30px -10px rgba(249,115,22,0.35);}"
+        ".landing-card{background:rgba(15,23,42,0.82);border:none;border-radius:16px;"
+        "padding:22px 24px;box-shadow:0 12px 28px -10px rgba(2,6,23,0.75);"
+        "transition:transform 0.2s ease,box-shadow 0.2s ease;}"
+        ".landing-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(249,115,22,0.3);}"
         ".landing-card-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.7px;color:#fafaf9;"
-        "background:#f97316;border:1px solid rgba(250,250,249,0.28);border-radius:9999px;"
+        "background:#f97316;border:none;border-radius:9999px;"
         "padding:3px 11px;margin-bottom:12px;box-shadow:0 4px 10px rgba(249,115,22,0.35);}"
         ".landing-card h3{font-size:18px;font-weight:700;color:#fafaf9;margin:0 0 8px 0;}"
         ".landing-card p{font-size:14.5px;line-height:1.55;color:#cbd5e1;margin:0;}"
@@ -621,8 +627,8 @@ def render_landing_workflow() -> None:
     markup = (
         "<style>"
         ".wf-strip{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:8px 0 28px 0;}"
-        ".wf-step{flex:1 1 150px;background:rgba(30,27,75,0.55);border:1px solid rgba(250,250,249,0.16);border-left:3px solid #f97316;"
-        "border-radius:14px;padding:14px 16px;}"
+        ".wf-step{flex:1 1 150px;background:rgba(30,27,75,0.65);border:none;"
+        "border-radius:14px;padding:14px 16px;box-shadow:0 10px 22px -10px rgba(2,6,23,0.7);}"
         ".wf-title{font-size:15px;font-weight:700;color:#fafaf9;margin-bottom:4px;}"
         ".wf-detail{font-size:13px;color:#cbd5e1;line-height:1.4;}"
         ".wf-arrow{display:flex;align-items:center;justify-content:center;color:#f97316;font-size:20px;font-weight:700;padding:0 2px;}"

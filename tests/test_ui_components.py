@@ -55,6 +55,9 @@ class TestUiComponents(unittest.TestCase):
         self.assertIn("title-accent", rendered_html)
         self.assertIn("#f97316", rendered_html)
         self.assertIn("rgba(249, 115, 22, 0.28)", rendered_html)
+        self.assertIn("border: none;", rendered_html)
+        self.assertNotIn("border-top:", rendered_html)
+        self.assertNotIn("border-color:", rendered_html)
 
     def test_render_landing_hero_header_falls_back_when_st_iframe_unavailable(self):
         with patch("utils.ui_components.st", SimpleNamespace()), patch(
@@ -82,6 +85,9 @@ class TestUiComponents(unittest.TestCase):
             self.assertIn(expected, markup)
         self.assertIn("#fafaf9", markup)
         self.assertIn("background:#f97316", markup)
+        self.assertIn("border:none;", markup)
+        self.assertNotIn("border-top:", markup)
+        self.assertNotIn("border-color:", markup)
 
     def test_render_landing_workflow_outputs_five_steps(self):
         with patch("utils.ui_components.st.markdown") as mock_md:
@@ -93,6 +99,8 @@ class TestUiComponents(unittest.TestCase):
             self.assertIn(step, markup)
         self.assertIn("#fafaf9", markup)
         self.assertIn("#f97316", markup)
+        self.assertIn("border:none;", markup)
+        self.assertNotIn("border-left:", markup)
 
 
 if __name__ == "__main__":

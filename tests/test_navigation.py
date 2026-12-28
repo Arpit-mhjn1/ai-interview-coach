@@ -131,6 +131,8 @@ class TestNavigationAndLanding(unittest.TestCase):
         self.assertIn("#fafaf9", home_src)
         self.assertIn("#f97316", home_src)
         self.assertIn("#ea580c", home_src)
+        self.assertNotIn("border: 1px", home_src)
+        self.assertNotIn("border-top:", home_src)
         fold_pos = home_src.index('key="hero_fold"')
         cta_pos = home_src.index('key="enter_workspace_hero"')
         cap_pos = home_src.index("Key Capabilities")
