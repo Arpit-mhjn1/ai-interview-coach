@@ -52,9 +52,9 @@ class TestUiComponents(unittest.TestCase):
         for metric in ("Relevance", "Structure", "Depth", "Communication"):
             self.assertIn(metric, rendered_html)
         self.assertIn("#fafaf9", rendered_html)
-        self.assertTrue(
-            "#fb923c" in rendered_html or "#f97316" in rendered_html or "#fdba74" in rendered_html
-        )
+        self.assertIn("title-accent", rendered_html)
+        self.assertIn("#f97316", rendered_html)
+        self.assertIn("rgba(249, 115, 22, 0.28)", rendered_html)
 
     def test_render_landing_hero_header_falls_back_when_st_iframe_unavailable(self):
         with patch("utils.ui_components.st", SimpleNamespace()), patch(
@@ -81,7 +81,7 @@ class TestUiComponents(unittest.TestCase):
         ]:
             self.assertIn(expected, markup)
         self.assertIn("#fafaf9", markup)
-        self.assertIn("#fdba74", markup)
+        self.assertIn("background:#f97316", markup)
 
     def test_render_landing_workflow_outputs_five_steps(self):
         with patch("utils.ui_components.st.markdown") as mock_md:
@@ -92,7 +92,7 @@ class TestUiComponents(unittest.TestCase):
         for step in ["1. Setup", "2. Interview", "3. Coach", "4. Feedback", "5. Report"]:
             self.assertIn(step, markup)
         self.assertIn("#fafaf9", markup)
-        self.assertIn("#fb923c", markup)
+        self.assertIn("#f97316", markup)
 
 
 if __name__ == "__main__":
