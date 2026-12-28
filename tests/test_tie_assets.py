@@ -1,6 +1,7 @@
 import json
 import pathlib
 import unittest
+import numpy as np
 from PIL import Image
 from scripts import extract_tie_frames
 
@@ -49,3 +50,25 @@ class TestTieAssets(unittest.TestCase):
             f_last = crop_frame(meta["frame_count"] - 1)
             self.assertNotEqual(f0, f_mid)
             self.assertNotEqual(f0, f_last)
+
+    def test_final_frame_preserves_both_hands_on_tie(self):
+        asset_dir = pathlib.Path(__file__).resolve().parents[1] / "assets" / "tie_adjust"
+        meta = json.loads((asset_dir / "meta.json").read_text(encoding="utf-8"))
+        fw, fh = meta["frame_width"], meta["frame_height"]
+        cols = meta["cols"]
+        x0, x1 = int(fw * 0.18), int(fw * 0.45)
+        y0, y1 = int(fh * 0.48), int(fh * 0.94)
+        with Image.open(asset_dir / "sprite.webp") as sprite:
+            skin_counts = []
+            for idx in range(meta["frame_count"]):
+                r, c = divmod(idx, cols)
+                tile = np.asarray(
+                    sprite.crop((c * fw + x0, r * fh + y0, c * fw + x1, r * fh + y1)).convert("RGB"),
+                    dtype=np.int16,
+                )
+                mask = (tile[:, :, 0] > 105) & ((tile[:, :, 0] - tile[:, :, 1]) > 15) & ((tile[:, :, 0] - tile[:, :, 2]) > 28)
+                skin_counts.append(int(mask.sum()))
+        self.assertLess(skin_counts[0], 500)
+        peak = max(skin_counts)
+        self.assertGreater(peak, 3000)
+        self.assertGreaterEqual(skin_counts[-1], int(peak * 0.60))

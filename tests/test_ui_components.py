@@ -187,8 +187,33 @@ class TestUiComponents(unittest.TestCase):
             ui_components.render_scroll_tie_stage()
         mock_html.assert_called_once()
         rendered_html, kwargs = mock_html.call_args.args[0], mock_html.call_args.kwargs
-        self.assertGreaterEqual(kwargs.get("height", 0), 420)
+        self.assertGreaterEqual(kwargs.get("height", 0), 540)
+        self.assertTrue(kwargs.get("scrolling"))
         self.assertIn("tie-stage-canvas", rendered_html)
+
+    def test_scroll_tie_stage_parent_guard_cleanup_and_mobile_hud(self):
+        meta = {
+            "frame_count": 20,
+            "cols": 5,
+            "rows": 4,
+            "frame_width": 560,
+            "frame_height": 315,
+            "sprite_width": 2800,
+            "sprite_height": 1260,
+        }
+        html_out = ui_components._build_scroll_tie_stage_html("data:image/webp;base64,AAAA", meta)
+        self.assertIn(
+            "window.frameElement && window.parent && window.parent.document && window.parent.innerHeight",
+            html_out,
+        )
+        self.assertIn("removeEventListener", html_out)
+        self.assertIn("pagehide", html_out)
+        self.assertIn("isConnected", html_out)
+        self.assertIn("boundingClientRect", html_out)
+        self.assertIn("ev.pointerType !== 'touch'", html_out)
+        self.assertIn("cancelAnimationFrame(previewRaf)", html_out)
+        mobile_block = html_out.split("@media (max-width: 768px)", 1)[1]
+        self.assertIn(".visual-hud-bottom", mobile_block)
 
 
 if __name__ == "__main__":

@@ -1197,6 +1197,15 @@ def _build_scroll_tie_stage_html(sprite_data_uri: str, meta: dict) -> str:
       .copy-heading {{
         font-size: 24px;
       }}
+      .visual-hud-top,
+      .visual-hud-bottom {{
+        position: static;
+        padding: 8px 10px;
+        background: rgba(15, 23, 42, 0.92);
+      }}
+      .visual-vignette {{
+        display: none;
+      }}
     }}
     @media (prefers-reduced-motion: reduce) {{
       .progress-fill, .beat-card, .preview-btn {{
@@ -1253,6 +1262,28 @@ def _build_scroll_tie_stage_html(sprite_data_uri: str, meta: dict) -> str:
       let lastDrawnFrame = -1;
       let rafPending = false;
       let previewRaf = 0;
+      let observer = null;
+      let attachedParent = false;
+
+      function cleanup() {{
+        cancelAnimationFrame(previewRaf);
+        if (attachedParent) {{
+          try {{
+            if (window.parent && window.parent.document) {{
+              window.parent.document.removeEventListener('scroll', scheduleScrollMeasure, true);
+            }}
+            if (window.parent) {{
+              window.parent.removeEventListener('scroll', scheduleScrollMeasure);
+              window.parent.removeEventListener('resize', scheduleScrollMeasure);
+            }}
+          }} catch (err) {{}}
+          attachedParent = false;
+        }}
+        if (observer) {{
+          observer.disconnect();
+          observer = null;
+        }}
+      }}
 
       function drawFrame(progress) {{
         const p = Math.max(0, Math.min(1, progress));
@@ -1308,6 +1339,11 @@ def _build_scroll_tie_stage_html(sprite_data_uri: str, meta: dict) -> str:
       }}
 
       function scheduleScrollMeasure() {{
+        if (window.frameElement && window.frameElement.isConnected === false) {{
+          cleanup();
+          return;
+        }}
+        cancelAnimationFrame(previewRaf);
         if (rafPending || reducedMotion) return;
         rafPending = true;
         requestAnimationFrame(() => {{
@@ -1326,9 +1362,8 @@ def _build_scroll_tie_stage_html(sprite_data_uri: str, meta: dict) -> str:
       spriteImg.src = cfg.spriteSrc;
 
       if (!reducedMotion) {{
-        let attachedParent = false;
         try {{
-          if (window.parent && window.parent.document) {{
+          if (window.frameElement && window.parent && window.parent.document && window.parent.innerHeight) {{
             window.parent.document.addEventListener('scroll', scheduleScrollMeasure, {{ passive: true, capture: true }});
             window.parent.addEventListener('scroll', scheduleScrollMeasure, {{ passive: true }});
             window.parent.addEventListener('resize', scheduleScrollMeasure, {{ passive: true }});
@@ -1340,17 +1375,21 @@ def _build_scroll_tie_stage_html(sprite_data_uri: str, meta: dict) -> str:
 
         if (!attachedParent && 'IntersectionObserver' in window) {{
           const thresholds = Array.from({{ length: 41 }}, (_, i) => i / 40);
-          const observer = new IntersectionObserver((entries) => {{
+          observer = new IntersectionObserver((entries) => {{
             for (const entry of entries) {{
-              drawFrame(entry.intersectionRatio);
+              const pastTop = entry.boundingClientRect && entry.boundingClientRect.top < 0;
+              drawFrame(pastTop ? 1.0 : entry.intersectionRatio);
             }}
           }}, {{ threshold: thresholds }});
           observer.observe(root);
         }}
+
+        window.addEventListener('pagehide', cleanup);
       }}
 
       visual.addEventListener('pointermove', (ev) => {{
-        if (ev.buttons === 1 || ev.pointerType === 'touch') {{
+        if (ev.buttons === 1 && ev.pointerType !== 'touch') {{
+          cancelAnimationFrame(previewRaf);
           const r = visual.getBoundingClientRect();
           if (r.width > 0) drawFrame((ev.clientX - r.left) / r.width);
         }}
@@ -1380,4 +1419,4 @@ def render_scroll_tie_stage() -> None:
     if hasattr(st, "iframe"):
         st.iframe(stage_html, height="content")
     else:
-        components.html(stage_html, height=480, scrolling=False)
+        components.html(stage_html, height=540, scrolling=True)

@@ -328,34 +328,34 @@ def save_contact_sheet(
     return output_path
 
 
-def build_tie_action_timestamps(frame_count: int = 20) -> list[float]:
-    """Build dense timestamps across hand rise (0.56s..1.05s) through knot adjust (3.75s)."""
-    if frame_count < 4:
-        return np.linspace(0.56, 3.75, frame_count).tolist()
+def build_tie_action_timestamps(
+    frame_count: int = 20,
+    start_sec: float = 0.56,
+    end_sec: float = 3.15,
+) -> list[float]:
+    """Build eased timestamps spanning dense hand rise through peak two-hand knot adjust."""
+    if frame_count < 4 or end_sec - start_sec <= 0.6:
+        return np.linspace(start_sec, end_sec, frame_count).tolist()
+    rise_end = min(start_sec + 0.50, start_sec + (end_sec - start_sec) * 0.4)
     rise_count = max(2, round(frame_count * 0.5))
     adjust_count = frame_count - rise_count
-    rise = np.linspace(0.56, 1.06, rise_count, endpoint=False)
-    adjust = np.linspace(1.12, 3.75, adjust_count)
+    rise = np.linspace(start_sec, rise_end, rise_count, endpoint=False)
+    adjust = np.linspace(rise_end + 0.06, end_sec, adjust_count)
     return np.concatenate([rise, adjust]).tolist()
 
 
 def extract_and_build_assets(
     video_path: pathlib.Path,
     output_dir: pathlib.Path = DEFAULT_OUTPUT_DIR,
-    start_sec: float | None = None,
-    end_sec: float | None = None,
+    start_sec: float = 0.56,
+    end_sec: float = 3.15,
     frame_count: int = 20,
     cols: int = 5,
     frame_width: int = 560,
     contact_sheet_path: pathlib.Path | None = None,
 ) -> dict:
     """Sample, clean, vignette, and save runtime sprite.webp + meta.json under output_dir."""
-    if start_sec is None and end_sec is None:
-        timestamps = build_tie_action_timestamps(frame_count)
-    else:
-        s = 0.56 if start_sec is None else start_sec
-        e = 3.75 if end_sec is None else end_sec
-        timestamps = np.linspace(s, e, frame_count).tolist()
+    timestamps = build_tie_action_timestamps(frame_count, start_sec=start_sec, end_sec=end_sec)
     duration, raw_frames = sample_video_frames_via_mf(video_path, timestamps)
     cleaned_frames = [remove_corner_watermark_and_vignette(frame) for frame in raw_frames]
 
@@ -386,8 +386,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Extract scroll-scrubbed tie sprite assets.")
     parser.add_argument("video", type=pathlib.Path)
     parser.add_argument("--out-dir", type=pathlib.Path, default=DEFAULT_OUTPUT_DIR)
-    parser.add_argument("--start", type=float, default=None)
-    parser.add_argument("--end", type=float, default=None)
+    parser.add_argument("--start", type=float, default=0.56)
+    parser.add_argument("--end", type=float, default=3.15)
     parser.add_argument("--frames", type=int, default=20)
     parser.add_argument("--contact-sheet", type=pathlib.Path, default=None)
     args = parser.parse_args()
