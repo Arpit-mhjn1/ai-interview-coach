@@ -1,25 +1,41 @@
-import streamlit.components.v1 as components
+import html
 import json
+import streamlit as st
+import streamlit.components.v1 as components
 
-def render_js_hero_header():
-    """
-    Renders an aesthetic JavaScript-powered interactive cyber-header with animated particle canvas,
-    glowing badges, and interactive UX elements.
-    """
-    hero_html = """
+
+def _build_particle_hero_html(
+    badge_text: str,
+    title: str,
+    subtitle: str,
+    stats: list[tuple[str, str]],
+) -> str:
+    """Build HTML for the animated particle cyber-header with escaped text and stat cards."""
+    safe_badge = html.escape(badge_text)
+    safe_title = html.escape(title)
+    safe_subtitle = html.escape(subtitle)
+    stat_cards_html = "\n".join(
+        f"""          <div class="stat-card" onclick="triggerGlow(this)">
+            <div class="stat-num">{html.escape(num)}</div>
+            <div class="stat-label">{html.escape(label)}</div>
+          </div>"""
+        for num, label in stats
+    )
+
+    return f"""
     <!DOCTYPE html>
     <html>
     <head>
       <meta charset="utf-8">
       <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
       <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{
           background: transparent;
           font-family: 'Outfit', -apple-system, sans-serif;
           overflow: hidden;
-        }
-        .hero-container {
+        }}
+        .hero-container {{
           position: relative;
           background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.85) 50%, rgba(15, 23, 42, 0.9) 100%);
           border: 1px solid rgba(139, 92, 246, 0.3);
@@ -32,8 +48,8 @@ def render_js_hero_header():
           gap: 16px;
           align-items: center;
           justify-content: space-between;
-        }
-        #particle-canvas {
+        }}
+        #particle-canvas {{
           position: absolute;
           top: 0;
           left: 0;
@@ -41,14 +57,14 @@ def render_js_hero_header():
           height: 100%;
           z-index: 1;
           pointer-events: none;
-        }
-        .hero-content {
+        }}
+        .hero-content {{
           position: relative;
           z-index: 2;
           flex: 1 1 280px;
           max-width: 100%;
-        }
-        .badge {
+        }}
+        .badge {{
           display: inline-flex;
           align-items: center;
           gap: 6px;
@@ -61,21 +77,21 @@ def render_js_hero_header():
           color: #a5b4fc;
           letter-spacing: 0.5px;
           margin-bottom: 8px;
-        }
-        .pulse-dot {
+        }}
+        .pulse-dot {{
           width: 7px;
           height: 7px;
           background: #34d399;
           border-radius: 50%;
           box-shadow: 0 0 8px #34d399;
           animation: pulse 1.8s infinite;
-        }
-        @keyframes pulse {
-          0% { transform: scale(0.95); opacity: 0.8; }
-          50% { transform: scale(1.3); opacity: 1; }
-          100% { transform: scale(0.95); opacity: 0.8; }
-        }
-        h1 {
+        }}
+        @keyframes pulse {{
+          0% {{ transform: scale(0.95); opacity: 0.8; }}
+          50% {{ transform: scale(1.3); opacity: 1; }}
+          100% {{ transform: scale(0.95); opacity: 0.8; }}
+        }}
+        h1 {{
           font-size: clamp(20px, 3vw, 28px);
           font-weight: 800;
           color: #ffffff;
@@ -85,22 +101,22 @@ def render_js_hero_header():
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           margin-bottom: 6px;
-        }
-        p {
+        }}
+        p {{
           font-family: 'Inter', sans-serif;
           font-size: 13.5px;
           color: #94a3b8;
           line-height: 1.4;
           margin: 0;
-        }
-        .hero-stats {
+        }}
+        .hero-stats {{
           position: relative;
           z-index: 2;
           display: flex;
           flex-wrap: wrap;
           gap: 12px;
-        }
-        .stat-card {
+        }}
+        .stat-card {{
           background: rgba(255, 255, 255, 0.04);
           backdrop-filter: blur(10px);
           border: 1px solid rgba(255, 255, 255, 0.08);
@@ -109,31 +125,31 @@ def render_js_hero_header():
           text-align: center;
           transition: transform 0.3s ease, border-color 0.3s ease;
           cursor: pointer;
-        }
-        .stat-card:hover {
+        }}
+        .stat-card:hover {{
           transform: translateY(-2px);
           border-color: rgba(139, 92, 246, 0.6);
           background: rgba(255, 255, 255, 0.08);
-        }
-        .stat-num {
+        }}
+        .stat-num {{
           font-size: 18px;
           font-weight: 800;
           color: #f8fafc;
           margin-bottom: 1px;
-        }
-        .stat-label {
+        }}
+        .stat-label {{
           font-size: 10px;
           color: #94a3b8;
           text-transform: uppercase;
           letter-spacing: 0.6px;
           font-weight: 600;
-        }
-        @media (max-width: 768px) {
-          .hero-container { flex-direction: column; align-items: flex-start; padding: 20px; }
-          .hero-content { max-width: 100%; margin-bottom: 16px; }
-          .hero-stats { width: 100%; justify-content: space-between; }
-          h1 { font-size: 24px; }
-        }
+        }}
+        @media (max-width: 768px) {{
+          .hero-container {{ flex-direction: column; align-items: flex-start; padding: 20px; }}
+          .hero-content {{ max-width: 100%; margin-bottom: 16px; }}
+          .hero-stats {{ width: 100%; justify-content: space-between; }}
+          h1 {{ font-size: 24px; }}
+        }}
       </style>
     </head>
     <body>
@@ -142,57 +158,45 @@ def render_js_hero_header():
         <div class="hero-content">
           <div class="badge">
             <span class="pulse-dot"></span>
-            META LLAMA 3.3 70B POWERED
+            {safe_badge}
           </div>
-          <h1>AI Interview Coach & Career Mentor</h1>
-          <p>Master technical & behavioral interviews with dynamic STAR guidance, anti-repetition intelligence, and instant multi-metric feedback.</p>
+          <h1>{safe_title}</h1>
+          <p>{safe_subtitle}</p>
         </div>
         <div class="hero-stats">
-          <div class="stat-card" onclick="triggerGlow(this)">
-            <div class="stat-num">50ms</div>
-            <div class="stat-label">Groq Latency</div>
-          </div>
-          <div class="stat-card" onclick="triggerGlow(this)">
-            <div class="stat-num">100%</div>
-            <div class="stat-label">Tailored Prep</div>
-          </div>
-          <div class="stat-card" onclick="triggerGlow(this)">
-            <div class="stat-num">STAR</div>
-            <div class="stat-label">AI Mentor</div>
-          </div>
+{stat_cards_html}
         </div>
       </div>
 
       <script>
-        // Interactive JavaScript Particle Canvas
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = canvas.offsetWidth;
         let height = canvas.height = canvas.offsetHeight;
 
-        window.addEventListener('resize', () => {
+        window.addEventListener('resize', () => {{
           width = canvas.width = canvas.offsetWidth;
           height = canvas.height = canvas.offsetHeight;
-        });
+        }});
 
         const particles = [];
         const numParticles = 30;
 
-        for (let i = 0; i < numParticles; i++) {
-          particles.push({
+        for (let i = 0; i < numParticles; i++) {{
+          particles.push({{
             x: Math.random() * width,
             y: Math.random() * height,
             vx: (Math.random() - 0.5) * 0.8,
             vy: (Math.random() - 0.5) * 0.8,
             radius: Math.random() * 2 + 1,
             alpha: Math.random() * 0.5 + 0.2
-          });
-        }
+          }});
+        }}
 
-        function animate() {
+        function animate() {{
           ctx.clearRect(0, 0, width, height);
 
-          for (let i = 0; i < numParticles; i++) {
+          for (let i = 0; i < numParticles; i++) {{
             let p = particles[i];
             p.x += p.vx;
             p.y += p.vy;
@@ -202,39 +206,157 @@ def render_js_hero_header():
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(165, 180, 252, ${p.alpha})`;
+            ctx.fillStyle = `rgba(165, 180, 252, ${{p.alpha}})`;
             ctx.fill();
 
-            for (let j = i + 1; j < numParticles; j++) {
+            for (let j = i + 1; j < numParticles; j++) {{
               let p2 = particles[j];
               let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-              if (dist < 100) {
+              if (dist < 100) {{
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = `rgba(139, 92, 246, ${0.15 * (1 - dist / 100)})`;
+                ctx.strokeStyle = `rgba(139, 92, 246, ${{0.15 * (1 - dist / 100)}})`;
                 ctx.lineWidth = 1;
                 ctx.stroke();
-              }
-            }
-          }
+              }}
+            }}
+          }}
           requestAnimationFrame(animate);
-        }
+        }}
         animate();
 
-        function triggerGlow(card) {
+        function triggerGlow(card) {{
           card.style.transform = 'scale(1.06)';
           card.style.borderColor = '#c084fc';
-          setTimeout(() => {
+          setTimeout(() => {{
             card.style.transform = '';
             card.style.borderColor = '';
-          }, 300);
-        }
+          }}, 300);
+        }}
       </script>
     </body>
     </html>
     """
+
+
+def render_js_hero_header() -> None:
+    """Render the interactive cyber-header banner inside the interview workspace."""
+    hero_html = _build_particle_hero_html(
+        badge_text="META LLAMA 3.3 70B POWERED",
+        title="AI Interview Coach & Career Mentor",
+        subtitle=(
+            "Master technical & behavioral interviews with dynamic STAR guidance, "
+            "anti-repetition intelligence, and instant multi-metric feedback."
+        ),
+        stats=[
+            ("50ms", "Groq Latency"),
+            ("100%", "Tailored Prep"),
+            ("STAR", "AI Mentor"),
+        ],
+    )
     components.html(hero_html, height=240)
+
+
+def render_landing_hero_header() -> None:
+    """Render the animated hero banner for the homepage landing view."""
+    hero_html = _build_particle_hero_html(
+        badge_text="META LLAMA 3.3 70B POWERED",
+        title="AI Interview Coach & Career Mentor",
+        subtitle=(
+            "Practice tailored technical & behavioral interviews with anti-repetition "
+            "questions, personalized STAR guidance, Coach Alex, & multi-metric analytics."
+        ),
+        stats=[
+            ("50ms", "Groq Latency"),
+            ("STAR", "AI Mentor"),
+            ("5-Step", "Guided Flow"),
+        ],
+    )
+    components.html(hero_html, height=250)
+
+
+def render_landing_features() -> None:
+    """Render the 2x2 glassmorphic capability cards on the homepage."""
+    capabilities = [
+        (
+            "📄",
+            "Resume-Tailored Questions",
+            "Upload PDF or DOCX resumes and pair them with a target role, focus style, and difficulty rigor. Randomized session themes keep every mock run fresh.",
+        ),
+        (
+            "💡",
+            "Personalized STAR Coach",
+            "Generate on-demand Situation, Task, Action, and Result talking points mapped directly to the strongest matching project on your resume.",
+        ),
+        (
+            "🤖",
+            "Mentor Chat ('Coach Alex')",
+            "Chat interactively with Coach Alex for tailored advice on behavioral framing, employment gaps, technical deep-dives, and salary negotiation.",
+        ),
+        (
+            "🎙️",
+            "Voice & 5-Metric Report",
+            "Answer by typing or microphone transcription, get scored 1–10 across Relevance, Structure, Depth, Communication, and Overall, then inspect your chart.",
+        ),
+    ]
+    cards_html = "".join(
+        f'<div class="landing-card">'
+        f'<div class="landing-card-icon">{icon}</div>'
+        f"<h3>{html.escape(heading)}</h3>"
+        f"<p>{html.escape(body)}</p>"
+        f"</div>"
+        for icon, heading, body in capabilities
+    )
+    markup = (
+        "<style>"
+        ".landing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:8px 0 24px 0;}"
+        ".landing-card{background:rgba(15,23,42,0.72);border:1px solid rgba(139,92,246,0.3);border-radius:16px;"
+        "padding:22px 24px;box-shadow:0 10px 25px -8px rgba(15,23,42,0.6),inset 0 1px 0 rgba(255,255,255,0.06);"
+        "transition:transform 0.2s ease,border-color 0.2s ease;}"
+        ".landing-card:hover{transform:translateY(-2px);border-color:rgba(167,139,250,0.65);}"
+        ".landing-card-icon{font-size:26px;margin-bottom:10px;}"
+        ".landing-card h3{font-size:18px;font-weight:700;color:#f8fafc;margin:0 0 8px 0;}"
+        ".landing-card p{font-size:14.5px;line-height:1.55;color:#cbd5e1;margin:0;}"
+        "@media (max-width:768px){.landing-grid{grid-template-columns:1fr;gap:14px;}}"
+        "</style>"
+        f'<div class="landing-grid">{cards_html}</div>'
+    )
+    st.markdown(markup, unsafe_allow_html=True)
+
+
+def render_landing_workflow() -> None:
+    """Render the 5-step interview workflow strip on the homepage."""
+    steps = [
+        ("1. Setup", "Upload resume & set target role"),
+        ("2. Interview", "Practice timed text or voice answers"),
+        ("3. Coach", "Chat with Coach Alex anytime"),
+        ("4. Feedback", "Review 1–10 scores per answer"),
+        ("5. Report", "Inspect chart & AI summary"),
+    ]
+    pills = []
+    for idx, (label, detail) in enumerate(steps):
+        pills.append(
+            f'<div class="wf-step">'
+            f'<div class="wf-title">{html.escape(label)}</div>'
+            f'<div class="wf-detail">{html.escape(detail)}</div>'
+            f"</div>"
+        )
+        if idx < len(steps) - 1:
+            pills.append('<div class="wf-arrow" aria-hidden="true">→</div>')
+    markup = (
+        "<style>"
+        ".wf-strip{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:8px 0 28px 0;}"
+        ".wf-step{flex:1 1 150px;background:rgba(30,27,75,0.55);border:1px solid rgba(139,92,246,0.28);"
+        "border-radius:14px;padding:14px 16px;}"
+        ".wf-title{font-size:15px;font-weight:700;color:#e0e7ff;margin-bottom:4px;}"
+        ".wf-detail{font-size:13px;color:#94a3b8;line-height:1.4;}"
+        ".wf-arrow{display:flex;align-items:center;justify-content:center;color:#8b5cf6;font-size:20px;font-weight:700;padding:0 2px;}"
+        "@media (max-width:768px){.wf-strip{flex-direction:column;}.wf-arrow{display:none;}}"
+        "</style>"
+        f'<div class="wf-strip">{"".join(pills)}</div>'
+    )
+    st.markdown(markup, unsafe_allow_html=True)
 
 
 def render_js_interview_timer():
