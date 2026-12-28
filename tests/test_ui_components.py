@@ -1,3 +1,4 @@
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from utils import ui_components
@@ -45,6 +46,17 @@ class TestUiComponents(unittest.TestCase):
         mock_iframe.assert_called_once()
         rendered_html, kwargs = mock_iframe.call_args.args[0], mock_iframe.call_args.kwargs
         self.assertEqual(kwargs.get("height"), "content")
+        self.assertIn("META LLAMA 3.3 70B POWERED", rendered_html)
+
+    def test_render_landing_hero_header_falls_back_when_st_iframe_unavailable(self):
+        with patch("utils.ui_components.st", SimpleNamespace()), patch(
+            "utils.ui_components.components.html"
+        ) as mock_html:
+            ui_components.render_landing_hero_header()
+        mock_html.assert_called_once()
+        rendered_html, kwargs = mock_html.call_args.args[0], mock_html.call_args.kwargs
+        self.assertGreaterEqual(kwargs.get("height", 0), 300)
+        self.assertTrue(kwargs.get("scrolling"))
         self.assertIn("META LLAMA 3.3 70B POWERED", rendered_html)
 
     def test_render_landing_features_outputs_four_capability_cards(self):

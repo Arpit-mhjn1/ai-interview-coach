@@ -1,4 +1,6 @@
 import pathlib
+import sys
+import types
 import unittest
 from streamlit.testing.v1 import AppTest
 
@@ -85,6 +87,21 @@ class TestNavigationAndLanding(unittest.TestCase):
         root = pathlib.Path(__file__).resolve().parents[1]
         self.assertNotIn("set_page_config", (root / "views" / "home.py").read_text(encoding="utf-8"))
         self.assertNotIn("set_page_config", (root / "views" / "workspace.py").read_text(encoding="utf-8"))
+
+    def test_homepage_recovers_from_stale_ui_components_in_sys_modules(self):
+        original = sys.modules.get("utils.ui_components")
+        stale = types.ModuleType("utils.ui_components")
+        stale.render_js_hero_header = lambda: None
+        sys.modules["utils.ui_components"] = stale
+        try:
+            at = AppTest.from_file(APP_PATH).run(timeout=10)
+            self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+            self.assertIn("🚀 Enter Workspace", [b.label for b in at.button])
+        finally:
+            if original is not None:
+                sys.modules["utils.ui_components"] = original
+            else:
+                sys.modules.pop("utils.ui_components", None)
 
 
 if __name__ == "__main__":

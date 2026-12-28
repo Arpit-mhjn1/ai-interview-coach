@@ -1,9 +1,30 @@
+import importlib
+import os
+import sys
 import streamlit as st
-from utils.ui_components import (
-    render_landing_features,
-    render_landing_hero_header,
-    render_landing_workflow,
+
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+import utils.ui_components as _ui_components
+
+_REQUIRED_UI_EXPORTS = (
+    "render_landing_features",
+    "render_landing_hero_header",
+    "render_landing_workflow",
 )
+if not all(hasattr(_ui_components, name) for name in _REQUIRED_UI_EXPORTS):
+    importlib.invalidate_caches()
+    sys.modules.pop("utils.ui_components", None)
+    _ui_components = importlib.import_module("utils.ui_components")
+    if not all(hasattr(_ui_components, name) for name in _REQUIRED_UI_EXPORTS):
+        sys.modules.pop("utils", None)
+        _ui_components = importlib.import_module("utils.ui_components")
+
+render_landing_features = _ui_components.render_landing_features
+render_landing_hero_header = _ui_components.render_landing_hero_header
+render_landing_workflow = _ui_components.render_landing_workflow
 
 # --- Homepage Chrome (Full-Bleed Without Sidebar) & CTA Polish ---
 st.markdown(

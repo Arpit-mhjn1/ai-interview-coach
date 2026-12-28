@@ -273,7 +273,10 @@ def render_landing_hero_header() -> None:
             ("5-Step", "Guided Flow"),
         ],
     )
-    st.iframe(hero_html, height="content")
+    if hasattr(st, "iframe"):
+        st.iframe(hero_html, height="content")
+    else:
+        components.html(hero_html, height=340, scrolling=True)
 
 
 def render_landing_features() -> None:

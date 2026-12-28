@@ -1,4 +1,11 @@
+import os
+import sys
 import streamlit as st
+
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+if _APP_DIR not in sys.path:
+    sys.path.insert(0, _APP_DIR)
+
 from config import APP_TITLE, PAGE_ICON
 
 # --- Page Config (must execute once at entrypoint before st.navigation) ---
