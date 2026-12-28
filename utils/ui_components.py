@@ -1,7 +1,11 @@
+import base64
 import html
 import json
+import pathlib
 import streamlit as st
 import streamlit.components.v1 as components
+
+_TIE_STAGE_ASSET_DIR = pathlib.Path(__file__).resolve().parents[1] / "assets" / "tie_adjust"
 
 
 def _build_particle_hero_html(
@@ -912,3 +916,468 @@ def render_js_radar_chart(evaluations):
     </html>
     """
     components.html(chart_html, height=290)
+
+
+@st.cache_data(show_spinner=False)
+def _load_cached_tie_sprite(asset_dir_str: str) -> tuple[str, dict]:
+    asset_dir = pathlib.Path(asset_dir_str)
+    sprite_bytes = (asset_dir / "sprite.webp").read_bytes()
+    meta = json.loads((asset_dir / "meta.json").read_text(encoding="utf-8"))
+    encoded = base64.b64encode(sprite_bytes).decode("ascii")
+    return f"data:image/webp;base64,{encoded}", meta
+
+
+def _load_tie_sprite_payload(asset_dir: pathlib.Path | None = None) -> tuple[str, dict]:
+    """Load the pre-rendered WebP sprite sheet data URI and frame grid metadata."""
+    target_dir = asset_dir if asset_dir is not None else _TIE_STAGE_ASSET_DIR
+    return _load_cached_tie_sprite(str(target_dir))
+
+
+def _build_scroll_tie_stage_html(sprite_data_uri: str, meta: dict) -> str:
+    """Build borderless scroll-scrubbed Paper White + Tangerine canvas stage HTML."""
+    frame_count = max(1, int(meta.get("frame_count", 20)))
+    cols = max(1, int(meta.get("cols", 5)))
+    frame_w = max(1, int(meta.get("frame_width", 560)))
+    frame_h = max(1, int(meta.get("frame_height", 315)))
+
+    beats = [
+        ("01 / COMPOSE", "Settle your posture & breath", "Start calm before the timer runs."),
+        ("02 / ALIGN", "Tighten your STAR narrative", "Structure Situation, Task, Action, and Result cleanly."),
+        ("03 / DELIVER", "Enter sharp & interview-ready", "Respond with clear pacing across all five scoring axes."),
+    ]
+    beats_html = "\n".join(
+        f"""          <div class="beat-card{' is-active' if idx == 0 else ''}" data-beat="{idx}">
+            <div class="beat-tag">{html.escape(tag)}</div>
+            <div class="beat-title">{html.escape(title)}</div>
+            <div class="beat-desc">{html.escape(desc)}</div>
+          </div>"""
+        for idx, (tag, title, desc) in enumerate(beats)
+    )
+
+    stage_config = json.dumps(
+        {
+            "spriteSrc": sprite_data_uri,
+            "frameCount": frame_count,
+            "cols": cols,
+            "frameWidth": frame_w,
+            "frameHeight": frame_h,
+        }
+    )
+
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{
+      background: transparent;
+      font-family: 'Outfit', -apple-system, sans-serif;
+      color: #fafaf9;
+    }}
+    .tie-stage-card {{
+      position: relative;
+      overflow: hidden;
+      border: none;
+      border-radius: 20px;
+      padding: 28px 32px;
+      background:
+        radial-gradient(circle at 24% 52%, rgba(249, 115, 22, 0.2), transparent 46%),
+        radial-gradient(circle at 90% 15%, rgba(250, 250, 249, 0.06), transparent 40%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(30, 27, 75, 0.88) 55%, rgba(15, 23, 42, 0.96) 100%);
+      box-shadow: 0 20px 44px -14px rgba(2, 6, 23, 0.88), 0 12px 28px -14px rgba(249, 115, 22, 0.24);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+    }}
+    .stage-visual {{
+      position: relative;
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      cursor: ew-resize;
+      box-shadow: 0 14px 32px -12px rgba(2, 6, 23, 0.9);
+    }}
+    #tie-stage-canvas {{
+      display: block;
+      width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 16px;
+    }}
+    .visual-vignette {{
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: none;
+      border-radius: 16px;
+      box-shadow: inset 0 0 38px 16px #0f172a;
+    }}
+    .visual-hud-top {{
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }}
+    .hud-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      border: none;
+      border-radius: 9999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #fafaf9;
+    }}
+    .hud-dot {{
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f97316;
+      box-shadow: 0 0 10px #f97316;
+    }}
+    .hud-pct {{
+      background: rgba(249, 115, 22, 0.22);
+      color: #fb923c;
+      border: none;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }}
+    .visual-hud-bottom {{
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }}
+    .hud-bottom-row {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }}
+    .hud-caption {{
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fafaf9;
+      background: rgba(15, 23, 42, 0.68);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: none;
+      pointer-events: none;
+    }}
+    .preview-btn {{
+      background: rgba(249, 115, 22, 0.9);
+      color: #fafaf9;
+      border: none;
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }}
+    .preview-btn:hover {{
+      background: #fb923c;
+      transform: translateY(-1px);
+    }}
+    .progress-track {{
+      width: 100%;
+      height: 5px;
+      background: rgba(250, 250, 249, 0.16);
+      border-radius: 9999px;
+      overflow: hidden;
+      pointer-events: none;
+    }}
+    .progress-fill {{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316 0%, #fb923c 70%, #fafaf9 100%);
+      border-radius: 9999px;
+      transition: width 0.06s linear;
+    }}
+    .stage-copy {{
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }}
+    .copy-eyebrow {{
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(249, 115, 22, 0.18);
+      border: none;
+      color: #fb923c;
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }}
+    .copy-heading {{
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.4px;
+      color: #fafaf9;
+    }}
+    .copy-heading .accent {{
+      background: linear-gradient(120deg, #fb923c 0%, #f97316 55%, #fdba74 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }}
+    .copy-sub {{
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }}
+    .beats-list {{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }}
+    .beat-card {{
+      background: rgba(250, 250, 249, 0.05);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }}
+    .beat-card.is-active {{
+      background: rgba(249, 115, 22, 0.18);
+      box-shadow: 0 10px 24px -12px rgba(249, 115, 22, 0.55);
+      transform: translateX(4px);
+    }}
+    .beat-tag {{
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }}
+    .beat-card.is-active .beat-tag {{
+      color: #fb923c;
+    }}
+    .beat-title {{
+      font-size: 15px;
+      font-weight: 700;
+      color: #fafaf9;
+      margin-bottom: 2px;
+    }}
+    .beat-desc {{
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }}
+    @media (max-width: 768px) {{
+      .tie-stage-card {{
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+        gap: 20px;
+      }}
+      .copy-heading {{
+        font-size: 24px;
+      }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .progress-fill, .beat-card, .preview-btn {{
+        transition: none !important;
+      }}
+    }}
+  </style>
+</head>
+<body>
+  <div id="tie-stage-root" class="tie-stage-card" data-progress="0.000" data-frame="0">
+    <div id="tie-stage-visual" class="stage-visual">
+      <canvas id="tie-stage-canvas" width="{frame_w}" height="{frame_h}"></canvas>
+      <div class="visual-vignette"></div>
+      <div class="visual-hud-top">
+        <span class="hud-pill"><span class="hud-dot"></span>TIE ADJUST SEQUENCE</span>
+        <span id="hud-pct" class="hud-pct">0%</span>
+      </div>
+      <div class="visual-hud-bottom">
+        <div class="hud-bottom-row">
+          <span id="hud-caption" class="hud-caption">Scroll down to raise hands</span>
+          <button type="button" id="preview-motion-btn" class="preview-btn">Replay</button>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="stage-copy">
+      <span class="copy-eyebrow">PREPARATION RITUAL</span>
+      <h2 class="copy-heading">Suit up before the <span class="accent">clock starts.</span></h2>
+      <p class="copy-sub">As you scroll into your prep flow, lock in composure, refine your tie knot, and turn past experience into structured clarity.</p>
+      <div class="beats-list">
+{beats_html}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {{
+      const cfg = {stage_config};
+      const root = document.getElementById('tie-stage-root');
+      const visual = document.getElementById('tie-stage-visual');
+      const canvas = document.getElementById('tie-stage-canvas');
+      const ctx = canvas.getContext('2d');
+      const fillEl = document.getElementById('progress-fill');
+      const pctEl = document.getElementById('hud-pct');
+      const captionEl = document.getElementById('hud-caption');
+      const previewBtn = document.getElementById('preview-motion-btn');
+      const beats = Array.from(document.querySelectorAll('.beat-card'));
+      const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      const spriteImg = new Image();
+      let imageReady = false;
+      let currentProgress = reducedMotion ? 1.0 : 0.0;
+      let lastDrawnFrame = -1;
+      let rafPending = false;
+      let previewRaf = 0;
+
+      function drawFrame(progress) {{
+        const p = Math.max(0, Math.min(1, progress));
+        currentProgress = p;
+        const idx = Math.min(cfg.frameCount - 1, Math.max(0, Math.round(p * (cfg.frameCount - 1))));
+        root.dataset.progress = p.toFixed(3);
+        root.dataset.frame = String(idx);
+
+        const pct = Math.round(p * 100);
+        fillEl.style.width = pct + '%';
+        pctEl.textContent = pct + '%';
+        if (pct < 25) {{
+          captionEl.textContent = 'Scroll down to raise hands';
+        }} else if (pct < 75) {{
+          captionEl.textContent = 'Hands rising to adjust knot';
+        }} else {{
+          captionEl.textContent = 'Tie aligned and ready';
+        }}
+
+        const activeBeat = p < 0.34 ? 0 : (p < 0.68 ? 1 : 2);
+        beats.forEach((el, i) => el.classList.toggle('is-active', i === activeBeat));
+
+        if (!imageReady || idx === lastDrawnFrame) return;
+        const col = idx % cfg.cols;
+        const row = Math.floor(idx / cfg.cols);
+        ctx.drawImage(
+          spriteImg,
+          col * cfg.frameWidth,
+          row * cfg.frameHeight,
+          cfg.frameWidth,
+          cfg.frameHeight,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+        lastDrawnFrame = idx;
+      }}
+
+      function measureParentProgress() {{
+        try {{
+          const frame = window.frameElement;
+          const parentWin = window.parent;
+          if (!frame || !parentWin || !parentWin.innerHeight) return null;
+          const rect = frame.getBoundingClientRect();
+          const vh = parentWin.innerHeight;
+          const startTop = vh * 0.88;
+          const endTop = vh * 0.22;
+          return (startTop - rect.top) / Math.max(120, startTop - endTop);
+        }} catch (err) {{
+          return null;
+        }}
+      }}
+
+      function scheduleScrollMeasure() {{
+        if (rafPending || reducedMotion) return;
+        rafPending = true;
+        requestAnimationFrame(() => {{
+          rafPending = false;
+          const p = measureParentProgress();
+          if (p !== null) drawFrame(p);
+        }});
+      }}
+
+      spriteImg.onload = function() {{
+        imageReady = true;
+        lastDrawnFrame = -1;
+        const initial = reducedMotion ? 1.0 : measureParentProgress();
+        drawFrame(initial === null ? currentProgress : initial);
+      }};
+      spriteImg.src = cfg.spriteSrc;
+
+      if (!reducedMotion) {{
+        let attachedParent = false;
+        try {{
+          if (window.parent && window.parent.document) {{
+            window.parent.document.addEventListener('scroll', scheduleScrollMeasure, {{ passive: true, capture: true }});
+            window.parent.addEventListener('scroll', scheduleScrollMeasure, {{ passive: true }});
+            window.parent.addEventListener('resize', scheduleScrollMeasure, {{ passive: true }});
+            attachedParent = true;
+          }}
+        }} catch (err) {{
+          attachedParent = false;
+        }}
+
+        if (!attachedParent && 'IntersectionObserver' in window) {{
+          const thresholds = Array.from({{ length: 41 }}, (_, i) => i / 40);
+          const observer = new IntersectionObserver((entries) => {{
+            for (const entry of entries) {{
+              drawFrame(entry.intersectionRatio);
+            }}
+          }}, {{ threshold: thresholds }});
+          observer.observe(root);
+        }}
+      }}
+
+      visual.addEventListener('pointermove', (ev) => {{
+        if (ev.buttons === 1 || ev.pointerType === 'touch') {{
+          const r = visual.getBoundingClientRect();
+          if (r.width > 0) drawFrame((ev.clientX - r.left) / r.width);
+        }}
+      }});
+
+      previewBtn.addEventListener('click', () => {{
+        cancelAnimationFrame(previewRaf);
+        const startTime = performance.now();
+        const durationMs = 1800;
+        function step(now) {{
+          const t = Math.min(1, (now - startTime) / durationMs);
+          drawFrame(t);
+          if (t < 1) previewRaf = requestAnimationFrame(step);
+        }}
+        previewRaf = requestAnimationFrame(step);
+      }});
+    }})();
+  </script>
+</body>
+</html>"""
+
+
+def render_scroll_tie_stage() -> None:
+    """Render the borderless scroll-scrubbed tie-adjust showcase on the homepage."""
+    sprite_data_uri, meta = _load_tie_sprite_payload()
+    stage_html = _build_scroll_tie_stage_html(sprite_data_uri, meta)
+    if hasattr(st, "iframe"):
+        st.iframe(stage_html, height="content")
+    else:
+        components.html(stage_html, height=480, scrolling=False)

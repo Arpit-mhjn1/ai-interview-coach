@@ -144,6 +144,52 @@ class TestUiComponents(unittest.TestCase):
         self.assertIn("#fafaf9", rendered_html)
         self.assertIn("rgba(249, 115, 22", rendered_html)
 
+    def test_build_scroll_tie_stage_html_has_scroll_capture_and_fallbacks(self):
+        meta = {
+            "frame_count": 20,
+            "cols": 5,
+            "rows": 4,
+            "frame_width": 560,
+            "frame_height": 315,
+            "sprite_width": 2800,
+            "sprite_height": 1260,
+        }
+        html_out = ui_components._build_scroll_tie_stage_html("data:image/webp;base64,AAAA", meta)
+        self.assertIn('id="tie-stage-canvas"', html_out)
+        self.assertIn("Suit up before the", html_out)
+        self.assertIn('<span class="accent">clock starts.</span>', html_out)
+        self.assertIn("01 / COMPOSE", html_out)
+        self.assertIn("02 / ALIGN", html_out)
+        self.assertIn("03 / DELIVER", html_out)
+        self.assertIn("#fafaf9", html_out)
+        self.assertIn("#f97316", html_out)
+        self.assertIn("border: none;", html_out)
+        self.assertNotIn("border: 1px", html_out)
+        self.assertIn("capture: true", html_out)
+        self.assertIn("IntersectionObserver", html_out)
+        self.assertIn("prefers-reduced-motion", html_out)
+        self.assertIn("requestAnimationFrame", html_out)
+
+    def test_render_scroll_tie_stage_uses_iframe_and_loads_real_sprite(self):
+        with patch("utils.ui_components.st.iframe") as mock_iframe:
+            ui_components.render_scroll_tie_stage()
+        mock_iframe.assert_called_once()
+        rendered_html, kwargs = mock_iframe.call_args.args[0], mock_iframe.call_args.kwargs
+        self.assertEqual(kwargs.get("height"), "content")
+        self.assertIn("data:image/webp;base64,", rendered_html)
+        self.assertIn("tie-stage-canvas", rendered_html)
+
+    def test_render_scroll_tie_stage_falls_back_when_st_iframe_unavailable(self):
+        fake_st = SimpleNamespace(cache_data=lambda fn: fn)
+        with patch("utils.ui_components.st", fake_st), patch(
+            "utils.ui_components.components.html"
+        ) as mock_html:
+            ui_components.render_scroll_tie_stage()
+        mock_html.assert_called_once()
+        rendered_html, kwargs = mock_html.call_args.args[0], mock_html.call_args.kwargs
+        self.assertGreaterEqual(kwargs.get("height", 0), 420)
+        self.assertIn("tie-stage-canvas", rendered_html)
+
 
 if __name__ == "__main__":
     unittest.main()
