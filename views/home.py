@@ -1,0 +1,104 @@
+import streamlit as st
+from utils.ui_components import (
+    render_landing_features,
+    render_landing_hero_header,
+    render_landing_workflow,
+)
+
+# --- Homepage Chrome (Full-Bleed Without Sidebar) & CTA Polish ---
+st.markdown(
+    """
+<style>
+    [data-testid="stSidebar"],
+    [data-testid="collapsedControl"],
+    [data-testid="stSidebarCollapsedControl"] {
+        display: none !important;
+    }
+    .block-container {
+        max-width: 1120px !important;
+        padding-top: 2rem !important;
+        padding-bottom: 3rem !important;
+    }
+    div.stButton > button[kind="primary"],
+    div.stButton > button[data-testid="stBaseButton-primary"] {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+        border: 1px solid rgba(196, 181, 253, 0.45) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 16px !important;
+        min-height: 50px !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 25px -8px rgba(139, 92, 246, 0.65) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    div.stButton > button[kind="primary"]:hover,
+    div.stButton > button[data-testid="stBaseButton-primary"]:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px -8px rgba(139, 92, 246, 0.85) !important;
+    }
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+# --- Hero Section ---
+render_landing_hero_header()
+
+_, hero_cta_col, _ = st.columns([1.5, 2, 1.5])
+with hero_cta_col:
+    if st.button(
+        "🚀 Enter Workspace",
+        type="primary",
+        key="enter_workspace_hero",
+        use_container_width=True,
+    ):
+        st.switch_page("views/workspace.py")
+
+st.markdown("")
+
+# --- Key Capabilities ---
+st.markdown("### ✨ Key Capabilities")
+render_landing_features()
+
+# --- How It Works ---
+st.markdown("### 🧭 How It Works")
+render_landing_workflow()
+
+# --- Bottom Call to Action ---
+st.markdown(
+    """
+<div style="
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.72), rgba(15, 23, 42, 0.85));
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 16px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-bottom: 14px;
+">
+    <div style="font-size: 20px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">
+        Ready to practice?
+    </div>
+    <div style="font-size: 14px; color: #cbd5e1;">
+        Upload your resume, generate custom questions, and get instant multi-metric feedback.
+    </div>
+</div>
+""",
+    unsafe_allow_html=True,
+)
+
+_, bottom_cta_col, _ = st.columns([1.5, 2, 1.5])
+with bottom_cta_col:
+    if st.button(
+        "Start Mock Interview →",
+        type="primary",
+        key="enter_workspace_bottom",
+        use_container_width=True,
+    ):
+        st.switch_page("views/workspace.py")
+
+# --- Footer ---
+st.markdown("---")
+st.markdown(
+    "<div style='text-align: center; color: grey;'>Built by <b>Arpit Website & App Studio</b></div>",
+    unsafe_allow_html=True,
+)

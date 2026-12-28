@@ -1,0 +1,78 @@
+import pathlib
+import unittest
+from streamlit.testing.v1 import AppTest
+
+APP_PATH = str(pathlib.Path(__file__).resolve().parents[1] / "app.py")
+
+
+class TestNavigationAndLanding(unittest.TestCase):
+    def test_homepage_renders_without_sidebar_and_errors(self):
+        at = AppTest.from_file(APP_PATH).run(timeout=10)
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertEqual(len(at.sidebar), 0)
+        self.assertEqual(len(at.tabs), 0)
+        labels = [b.label for b in at.button]
+        self.assertIn("🚀 Enter Workspace", labels)
+        self.assertIn("Start Mock Interview →", labels)
+
+    def test_homepage_hero_cta_navigates_to_workspace(self):
+        at = AppTest.from_file(APP_PATH).run(timeout=10)
+        at.button(key="enter_workspace_hero").click().run(timeout=10)
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertGreaterEqual(len(at.tabs), 5)
+        self.assertEqual(
+            [t.label for t in at.tabs],
+            ["1. Setup", "2. Interview", "3. 🤖 Coach", "4. Feedback", "5. Report"],
+        )
+        self.assertIn("← Back to Home", [b.label for b in at.sidebar.button])
+
+    def test_homepage_bottom_cta_navigates_to_workspace(self):
+        at = AppTest.from_file(APP_PATH).run(timeout=10)
+        at.button(key="enter_workspace_bottom").click().run(timeout=10)
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertEqual(len(at.tabs), 5)
+
+    def test_workspace_back_to_home_returns_to_landing(self):
+        at = AppTest.from_file(APP_PATH).run(timeout=10)
+        at.button(key="enter_workspace_hero").click().run(timeout=10)
+        at.sidebar.button(key="back_to_home_btn").click().run(timeout=10)
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertEqual(len(at.tabs), 0)
+        self.assertIn("🚀 Enter Workspace", [b.label for b in at.button])
+
+    def test_direct_workspace_initializes_session_state(self):
+        at = AppTest.from_file(APP_PATH).switch_page("views/workspace.py").run(timeout=10)
+        self.assertEqual(len(at.exception), 0, [e.value for e in at.exception])
+        self.assertEqual(len(at.tabs), 5)
+        for key in [
+            "resume_text",
+            "questions",
+            "answers",
+            "evaluations",
+            "current_question_idx",
+            "coach_guidance",
+            "coach_chat_history",
+            "target_role",
+        ]:
+            self.assertIn(key, at.session_state)
+
+    def test_session_state_persists_across_round_trip(self):
+        at = AppTest.from_file(APP_PATH).switch_page("views/workspace.py").run(timeout=10)
+        at.session_state["resume_text"] = "Built distributed Python APIs"
+        at.session_state["coach_chat_history"] = [{"role": "user", "content": "Help me prep"}]
+        at.sidebar.button(key="back_to_home_btn").click().run(timeout=10)
+        at.button(key="enter_workspace_hero").click().run(timeout=10)
+        self.assertEqual(at.session_state["resume_text"], "Built distributed Python APIs")
+        self.assertEqual(
+            at.session_state["coach_chat_history"],
+            [{"role": "user", "content": "Help me prep"}],
+        )
+
+    def test_set_page_config_only_called_in_entrypoint(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        self.assertNotIn("set_page_config", (root / "views" / "home.py").read_text(encoding="utf-8"))
+        self.assertNotIn("set_page_config", (root / "views" / "workspace.py").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
