@@ -129,6 +129,11 @@ streamlit run app.py
 
 ---
 
+## Diagram
+[![Architecture diagram of arpit-mhjn1/ai-interview-coach](https://gitdiagram.com/arpit-mhjn1/ai-interview-coach/diagram.png)](https://gitdiagram.com/arpit-mhjn1/ai-interview-coach?utm_source=readme&utm_medium=picture)
+
+---
+
 <div align="center">
   Built by <b>Arpit Website & App Studio</b>
 </div>
