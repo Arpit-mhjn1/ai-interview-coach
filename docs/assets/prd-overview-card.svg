@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="100%" role="img" aria-label="AI Interview Coach Product Overview SVG Card">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="280" rx="20" fill="url(#bgGrad)"/>
+  <circle cx="790" cy="40" r="110" fill="#f97316" opacity="0.14"/>
+  <rect x="28" y="24" width="188" height="26" rx="13" fill="#f97316" opacity="0.22"/>
+  <circle cx="44" cy="37" r="4" fill="#f97316"/>
+  <text x="56" y="41" fill="#fafaf9" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PRODUCT REQUIREMENTS</text>
+  <text x="28" y="80" fill="#fafaf9" font-family="Outfit,Segoe UI,sans-serif" font-size="26" font-weight="800">AI Interview Coach &amp; Career Mentor</text>
+  <text x="28" y="106" fill="#cbd5e1" font-family="Inter,Segoe UI,sans-serif" font-size="13.5">Personalized mock interviews, STAR coaching, Coach Alex chat, and 5-metric analytics on Groq Llama 3.3 70B.</text>
+
+  <!-- 3 KPI Pill Cards -->
+  <g transform="translate(28,128)">
+    <rect width="262" height="124" rx="14" fill="#1e293b" opacity="0.78"/>
+    <rect x="16" y="16" width="84" height="22" rx="11" fill="url(#orangeGrad)"/>
+    <text x="58" y="31" text-anchor="middle" fill="#fafaf9" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">CORE ENGINE</text>
+    <text x="16" y="64" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="17" font-weight="700">Anti-Repetition LLM</text>
+    <text x="16" y="86" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="12">12 randomized session themes</text>
+    <text x="16" y="104" fill="#fb923c" font-family="Inter,sans-serif" font-size="12" font-weight="600">PDF &amp; DOCX resume-aware</text>
+  </g>
+  <g transform="translate(309,128)">
+    <rect width="262" height="124" rx="14" fill="#1e293b" opacity="0.78"/>
+    <rect x="16" y="16" width="94" height="22" rx="11" fill="url(#orangeGrad)"/>
+    <text x="63" y="31" text-anchor="middle" fill="#fafaf9" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">MODALITIES</text>
+    <text x="16" y="64" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="17" font-weight="700">Voice + STAR Coach</text>
+    <text x="16" y="86" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="12">2-min pace timer + audio input</text>
+    <text x="16" y="104" fill="#fb923c" font-family="Inter,sans-serif" font-size="12" font-weight="600">On-demand Coach Alex chat</text>
+  </g>
+  <g transform="translate(590,128)">
+    <rect width="262" height="124" rx="14" fill="#1e293b" opacity="0.78"/>
+    <rect x="16" y="16" width="94" height="22" rx="11" fill="url(#orangeGrad)"/>
+    <text x="63" y="31" text-anchor="middle" fill="#fafaf9" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">EVALUATION</text>
+    <text x="16" y="64" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="17" font-weight="700">5-Metric Score Card</text>
+    <text x="16" y="86" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="12">Overall, Relevance, Structure,</text>
+    <text x="16" y="104" fill="#fb923c" font-family="Inter,sans-serif" font-size="12" font-weight="600">Depth &amp; Communication (1-10)</text>
+  </g>
+</svg>

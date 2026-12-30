@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="100%" role="img" aria-label="Project Memory and Session Handoff SVG Card">
+  <defs>
+    <linearGradient id="memBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="220" rx="20" fill="url(#memBg)"/>
+  <circle cx="810" cy="190" r="95" fill="#f97316" opacity="0.14"/>
+  <rect x="28" y="22" width="186" height="26" rx="13" fill="#f97316" opacity="0.22"/>
+  <text x="121" y="39" text-anchor="middle" fill="#fafaf9" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">LIVING PROJECT MEMORY</text>
+  <text x="28" y="74" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="22" font-weight="800">Session Context &amp; Developer Handoff</text>
+
+  <g transform="translate(28,96)">
+    <rect width="200" height="98" rx="14" fill="#1e293b" opacity="0.84"/>
+    <text x="16" y="30" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" font-weight="700">BASELINE COMMIT</text>
+    <text x="16" y="56" fill="#fb923c" font-family="monospace" font-size="19" font-weight="700">5a2b380</text>
+    <text x="16" y="80" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11.5">main == origin/main</text>
+  </g>
+  <g transform="translate(244,96)">
+    <rect width="200" height="98" rx="14" fill="#1e293b" opacity="0.84"/>
+    <text x="16" y="30" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" font-weight="700">TEST SUITE</text>
+    <text x="16" y="56" fill="#34d399" font-family="Outfit,sans-serif" font-size="19" font-weight="800">31 / 31 PASS</text>
+    <text x="16" y="80" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11.5">unittest + AppTest</text>
+  </g>
+  <g transform="translate(460,96)">
+    <rect width="190" height="98" rx="14" fill="#1e293b" opacity="0.84"/>
+    <text x="16" y="30" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" font-weight="700">ROADMAP PROGRESS</text>
+    <text x="16" y="56" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="19" font-weight="800">0% (Init)</text>
+    <text x="16" y="80" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11.5">Phase 1 Ready</text>
+  </g>
+  <g transform="translate(666,96)">
+    <rect width="186" height="98" rx="14" fill="#1e293b" opacity="0.84"/>
+    <text x="16" y="30" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11" font-weight="700">NEXT MILESTONE</text>
+    <text x="16" y="56" fill="#fb923c" font-family="Outfit,sans-serif" font-size="17" font-weight="800">Phone UI + SVG</text>
+    <text x="16" y="80" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11.5">Mobile polish sprint</text>
+  </g>
+</svg>

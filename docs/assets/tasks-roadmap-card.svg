@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="100%" role="img" aria-label="Phased Tasks Roadmap Summary SVG Card">
+  <defs>
+    <linearGradient id="taskBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="taskOrange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="230" rx="20" fill="url(#taskBg)"/>
+  <circle cx="805" cy="115" r="95" fill="#f97316" opacity="0.1"/>
+  <rect x="28" y="22" width="184" height="26" rx="13" fill="#f97316" opacity="0.22"/>
+  <text x="120" y="39" text-anchor="middle" fill="#fafaf9" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">PHASED ROADMAP (DOCS)</text>
+  <text x="28" y="74" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="22" font-weight="800">Task Breakdown &amp; Delivery Tracker</text>
+  <text x="28" y="98" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="13">11 Structured Phases | Phone UI, SVG Cards, Auth Hardening, Analytics &amp; Cloud Ops</text>
+
+  <!-- Progress Track (0% Initialized) -->
+  <rect x="28" y="118" width="660" height="10" rx="5" fill="#fafaf9" opacity="0.14"/>
+  <rect x="28" y="118" width="14" height="10" rx="5" fill="url(#taskOrange)"/>
+  <text x="706" y="127" fill="#fb923c" font-family="Outfit,sans-serif" font-size="14" font-weight="800">0% COMPLETED</text>
+
+  <!-- Metric Chips -->
+  <g transform="translate(28,146)">
+    <rect width="194" height="58" rx="12" fill="#1e293b" opacity="0.82"/>
+    <text x="16" y="24" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="600">TOTAL TASKS</text>
+    <text x="16" y="47" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="20" font-weight="800">36 Tasks</text>
+  </g>
+  <g transform="translate(238,146)">
+    <rect width="194" height="58" rx="12" fill="#1e293b" opacity="0.82"/>
+    <text x="16" y="24" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="600">COMPLETED</text>
+    <text x="16" y="47" fill="#34d399" font-family="Outfit,sans-serif" font-size="20" font-weight="800">0 (0%)</text>
+  </g>
+  <g transform="translate(448,146)">
+    <rect width="194" height="58" rx="12" fill="#1e293b" opacity="0.82"/>
+    <text x="16" y="24" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="600">IN PROGRESS</text>
+    <text x="16" y="47" fill="#fb923c" font-family="Outfit,sans-serif" font-size="20" font-weight="800">0 (0%)</text>
+  </g>
+  <g transform="translate(658,146)">
+    <rect width="194" height="58" rx="12" fill="#1e293b" opacity="0.82"/>
+    <text x="16" y="24" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="600">NOT STARTED</text>
+    <text x="16" y="47" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="20" font-weight="800">36 (100%)</text>
+  </g>
+</svg>

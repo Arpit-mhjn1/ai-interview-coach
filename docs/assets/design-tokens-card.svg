@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="100%" role="img" aria-label="Paper White and Tangerine Borderless Design Tokens SVG Card">
+  <defs>
+    <linearGradient id="desBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="280" rx="20" fill="url(#desBg)"/>
+  <circle cx="810" cy="240" r="105" fill="#f97316" opacity="0.15"/>
+  <rect x="28" y="22" width="164" height="26" rx="13" fill="#f97316" opacity="0.22"/>
+  <text x="110" y="39" text-anchor="middle" fill="#fafaf9" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">DESIGN SYSTEM TOKENS</text>
+  <text x="28" y="76" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="23" font-weight="800">Paper White + Tangerine Borderless Dark Cyber</text>
+
+  <!-- Color Swatch Cards -->
+  <g transform="translate(28,98)">
+    <rect width="128" height="154" rx="14" fill="#1e293b" opacity="0.8"/>
+    <rect x="12" y="12" width="104" height="64" rx="10" fill="url(#btnGrad)"/>
+    <text x="12" y="102" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="13" font-weight="700">Primary Tangerine</text>
+    <text x="12" y="122" fill="#fb923c" font-family="monospace" font-size="12">#f97316 / #fb923c</text>
+    <text x="12" y="140" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5">CTAs, Active Tabs</text>
+  </g>
+  <g transform="translate(168,98)">
+    <rect width="128" height="154" rx="14" fill="#1e293b" opacity="0.8"/>
+    <rect x="12" y="12" width="104" height="64" rx="10" fill="#fafaf9"/>
+    <text x="12" y="102" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="13" font-weight="700">Paper White</text>
+    <text x="12" y="122" fill="#fb923c" font-family="monospace" font-size="12">#fafaf9</text>
+    <text x="12" y="140" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5">Primary Typography</text>
+  </g>
+  <g transform="translate(308,98)">
+    <rect width="128" height="154" rx="14" fill="#1e293b" opacity="0.8"/>
+    <rect x="12" y="12" width="104" height="64" rx="10" fill="#0f172a"/>
+    <text x="12" y="102" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="13" font-weight="700">Deep Slate</text>
+    <text x="12" y="122" fill="#fb923c" font-family="monospace" font-size="12">#0f172a / #0b1120</text>
+    <text x="12" y="140" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5">App &amp; Sidebar Canvas</text>
+  </g>
+  <g transform="translate(448,98)">
+    <rect width="128" height="154" rx="14" fill="#1e293b" opacity="0.8"/>
+    <rect x="12" y="12" width="104" height="64" rx="10" fill="#1e1b4b"/>
+    <text x="12" y="102" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="13" font-weight="700">Indigo Surface</text>
+    <text x="12" y="122" fill="#fb923c" font-family="monospace" font-size="12">#1e1b4b (55-88%)</text>
+    <text x="12" y="140" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5">Borderless Cards</text>
+  </g>
+
+  <!-- Live UI Specimen Card -->
+  <g transform="translate(592,98)">
+    <rect width="260" height="154" rx="14" fill="#1e293b" opacity="0.88"/>
+    <text x="16" y="30" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">COMPONENT SPECIMEN</text>
+    <rect x="16" y="42" width="228" height="34" rx="10" fill="url(#btnGrad)"/>
+    <text x="130" y="63" text-anchor="middle" fill="#fafaf9" font-family="Outfit,sans-serif" font-size="13" font-weight="700">Enter Workspace</text>
+    <rect x="16" y="88" width="68" height="22" rx="11" fill="#34d399" opacity="0.24"/>
+    <text x="50" y="103" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Success</text>
+    <rect x="96" y="88" width="68" height="22" rx="11" fill="#f59e0b" opacity="0.24"/>
+    <text x="130" y="103" text-anchor="middle" fill="#f59e0b" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Warning</text>
+    <rect x="176" y="88" width="68" height="22" rx="11" fill="#f87171" opacity="0.24"/>
+    <text x="210" y="103" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Error</text>
+    <text x="16" y="138" fill="#94a3b8" font-family="Inter,sans-serif" font-size="11">Display: Outfit | Body: Inter | Borders: None</text>
+  </g>
+</svg>
