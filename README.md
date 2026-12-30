@@ -108,6 +108,17 @@ streamlit run app.py
 
 ---
 
+## Documentation
+
+- **Product Requirements:** [PRD.md](./PRD.md)
+- **System Architecture:** [ARCHITECTURE.md](./ARCHITECTURE.md)
+- **Design System:** [DESIGN.md](./DESIGN.md)
+- **Collaboration & Guardrail Rules:** [RULES.md](./RULES.md)
+- **Task Plan (0% Baseline):** [TASKS.md](./TASKS.md)
+
+---
+
+
 ## Workflow Guide
 
 1. **Step 1: Setup Profile** — Upload your resume and select your target job role.
